@@ -1,0 +1,439 @@
+.book-stage {
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--tinta);
+  perspective: 2400px;
+  position: relative;
+  padding: 20px 44px 68px;
+}
+
+.book {
+  position: relative;
+  width: var(--book-w);
+  height: var(--book-h);
+  transform-style: preserve-3d;
+  transition: transform var(--flip-duration) cubic-bezier(0.25, 1, 0.35, 1);
+  animation: bookSettle 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+@keyframes bookSettle {
+  0% {
+    transform: translateX(-25%) translateY(-16px) scale(1.012);
+  }
+  100% {
+    transform: translateX(-25%) translateY(0) scale(1);
+  }
+}
+
+.book.state-closed-front { transform: translateX(-25%); }
+.book.state-open         { transform: translateX(0%); }
+.book.state-closed-back  { transform: translateX(25%); }
+
+/* Sombra plana desplazada 14 px */
+.book-shadow {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 100%;
+  height: 100%;
+  background-color: #0D120E;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.book.state-closed-front .book-shadow {
+  width: 50%;
+  left: calc(50% + 14px);
+}
+
+.book.state-closed-back .book-shadow {
+  width: 50%;
+  left: 14px;
+}
+
+/* Lomo plano central */
+.book-spine {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6px;
+  height: 100%;
+  transform: translateX(-50%);
+  background-color: var(--tinta);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Cinta amarilla que lleva al índice */
+.index-ribbon {
+  position: absolute;
+  top: -10px;
+  left: calc(50% + 44px);
+  width: 26px;
+  height: 54px;
+  background-color: var(--pina);
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+  cursor: pointer;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+
+.index-ribbon:hover,
+.index-ribbon:focus-visible {
+  background-color: var(--cal);
+  outline: 2px solid var(--pina);
+  outline-offset: 2px;
+}
+
+/* Pestañas en el canto derecho */
+.edge-tabs {
+  position: absolute;
+  top: 52px;
+  right: -34px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 25;
+}
+
+.edge-tab {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  background-color: var(--cal);
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+  border-left: none;
+  padding: 12px 7px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.edge-tab[data-tab="instituto"] {
+  background-color: var(--tierra-roja);
+  color: var(--cal);
+}
+
+.edge-tab[data-tab="universidad"] {
+  background-color: var(--verde-monte);
+  color: var(--cal);
+}
+
+.edge-tab[data-tab="preguntas"] {
+  background-color: var(--pina);
+  color: var(--tinta);
+}
+
+.edge-tab:focus-visible {
+  outline: 2px solid var(--pina);
+  outline-offset: 2px;
+}
+
+/* Hojas físicas */
+.sheet {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform var(--flip-duration) cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.sheet.flipped {
+  transform: rotateY(-180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  background-color: var(--cal);
+  color: var(--tinta);
+  padding: 30px 34px 24px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border: 2px solid var(--tinta);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.face.back {
+  transform: rotateY(180deg);
+}
+
+/* Esquinas interactivas para pasar página */
+.corner-turn {
+  position: absolute;
+  bottom: 0;
+  width: 42px;
+  height: 42px;
+  border: none;
+  cursor: pointer;
+  z-index: 15;
+}
+
+.corner-next {
+  right: 0;
+  border-top: 2px solid var(--tinta);
+  border-left: 2px solid var(--tinta);
+  background-color: var(--pina);
+}
+
+.corner-prev {
+  left: 0;
+  border-top: 2px solid var(--tinta);
+  border-right: 2px solid var(--tinta);
+  background-color: var(--pina);
+}
+
+.corner-turn:hover,
+.corner-turn:focus-visible {
+  background-color: var(--tinta);
+  outline: 2px solid var(--pina);
+  outline-offset: -3px;
+}
+
+/* Portada y Contraportada */
+.cover-front {
+  background-color: var(--pina);
+  color: var(--tinta);
+  padding: 0;
+  border: 3px solid var(--tinta);
+}
+
+.cover-top {
+  padding: 34px 34px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+  font-weight: 800;
+  line-height: 0.96;
+  color: var(--tinta);
+}
+
+.cover-subtitle {
+  font-size: 1.12rem;
+  line-height: 1.35;
+  color: var(--tinta);
+  max-width: 34ch;
+}
+
+.cover-furrows {
+  width: 100%;
+  height: 47%;
+  display: block;
+  border-top: 3px solid var(--tinta);
+}
+
+.cover-back {
+  background-color: var(--verde-monte);
+  color: var(--cal);
+  border: 3px solid var(--tinta);
+  padding: 34px;
+}
+
+.cover-back h2 {
+  color: var(--pina);
+}
+
+/* Doble página 1978 y 1996: franja roja izquierda -> líneas verdes derecha */
+.spread-left-1978 {
+  padding-left: 52px;
+}
+
+.band-red-left {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 26px;
+  background-color: var(--tierra-roja);
+  border-right: 2px solid var(--tinta);
+}
+
+.spread-right-1996 {
+  padding-right: 50px;
+}
+
+.lines-green-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 26px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  background-color: var(--cal);
+  border-left: 2px solid var(--tinta);
+}
+
+.lines-green-right span {
+  background-color: var(--verde-monte);
+  display: block;
+  height: 100%;
+}
+
+/* Barra inferior de controles */
+.controls {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 50;
+  background-color: var(--tinta);
+  padding: 6px 10px;
+  border: 2px solid var(--cal);
+}
+
+.ctrl-btn {
+  background-color: var(--cal);
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+  padding: 7px 16px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ctrl-btn-primary {
+  background-color: var(--pina);
+  color: var(--tinta);
+}
+
+.ctrl-btn:hover,
+.ctrl-btn:focus-visible {
+  background-color: var(--verde-monte);
+  color: var(--cal);
+  outline: 2px solid var(--pina);
+  outline-offset: 2px;
+}
+
+.progress-status {
+  color: var(--cal);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+/* Vista móvil hasta 768 px */
+@media (max-width: 768px) {
+  .book-stage {
+    padding: 0;
+    perspective: 1600px;
+  }
+
+  .book-shadow,
+  .book-spine,
+  .edge-tabs,
+  .index-ribbon,
+  .corner-turn,
+  .progress-status {
+    display: none;
+  }
+
+  .book,
+  .book.state-closed-front,
+  .book.state-open,
+  .book.state-closed-back {
+    width: 100vw;
+    height: 100dvh;
+    transform: none;
+    animation: none;
+  }
+
+  .sheet {
+    display: contents;
+  }
+
+  .face,
+  .face.back {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    border: none;
+    transform-origin: left center;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    transition: transform var(--flip-duration) cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.45s ease;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    padding: 20px 18px 74px;
+  }
+
+  .spread-left-1978 {
+    padding-left: 36px;
+  }
+
+  .spread-right-1996 {
+    padding-right: 36px;
+  }
+
+  .face.mobile-turned {
+    transform: rotateY(-120deg);
+    opacity: 0;
+    z-index: 5;
+  }
+
+  .face.mobile-current {
+    transform: rotateY(0deg);
+    opacity: 1;
+    z-index: 20;
+    pointer-events: auto;
+  }
+
+  .face.mobile-next {
+    transform: rotateY(0deg);
+    opacity: 1;
+    z-index: 15;
+  }
+
+  .controls {
+    width: calc(100vw - 24px);
+    justify-content: space-between;
+    bottom: 10px;
+  }
+
+  .ctrl-btn {
+    flex: 1;
+    text-align: center;
+    padding: 9px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book,
+  .sheet,
+  .face,
+  .face.back {
+    animation: none !important;
+    transition: none !important;
+  }
+}
