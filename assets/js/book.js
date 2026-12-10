@@ -10,7 +10,7 @@ class BookApp {
     this.currentFace = 0;
     this.isMobile = window.innerWidth <= 768;
     this.isAnimating = false;
-    this.flipDuration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700;
+    this.flipDuration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 560;
 
     this.statusEl = document.getElementById('progressStatus');
     this.syncVisibilityAndInert();
