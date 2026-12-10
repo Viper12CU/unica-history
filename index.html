@@ -7,9 +7,43 @@
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/book.css" />
   <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/intro.css" />
+
+  <!-- Arma la intro antes del primer pintado para evitar destellos (solo desktop) -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var isReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var isMobile = window.innerWidth <= 768;
+      if (!isReduce && !isMobile) {
+        d.classList.add('intro-pending', 'intro-running');
+        window.__introActive = true;
+      } else {
+        window.__introActive = false;
+      }
+    })();
+  </script>
 </head>
 <body>
+  <!-- Velo de introducción (fondo negro inicial, luego catcher para saltar) -->
+  <div class="intro-veil" id="introVeil" role="button" tabindex="0" aria-label="Saltar introducción" aria-hidden="true"></div>
+
   <div class="book-stage">
+    <!-- Palabras introductorias (decorativas, detrás del libro) -->
+    <section class="intro-words" id="introWords" aria-hidden="true">
+      <span class="intro-word w-huge c-papel-faint" style="left:36%;top:20%;--delay:0s;--rot:-7deg;--sx:-130vw;--sy:-90vh;--sr:-14deg;--ent-op:0.4;">TIERRA</span>
+      <span class="intro-word w-huge c-ocre" style="left:60%;top:22%;--delay:0.08s;--rot:8deg;--sx:140vw;--sy:-100vh;--sr:16deg;">SURCO</span>
+      <span class="intro-word w-big c-papel" style="left:28%;top:36%;--delay:0.16s;--rot:-12deg;--sx:-170vw;--sy:40vh;--sr:-16deg;">AGRONOMÍA</span>
+      <span class="intro-word w-big c-ocre" style="left:68%;top:40%;--delay:0.26s;--rot:9deg;--sx:180vw;--sy:-50vh;--sr:14deg;">RIEGO</span>
+      <span class="intro-word w-huge c-ocre" style="left:42%;top:44%;--delay:0.12s;--rot:-4deg;--sx:-110vw;--sy:-120vh;--sr:-10deg;">ISACA</span>
+      <span class="intro-word w-huge c-papel" style="left:58%;top:58%;--delay:0.24s;--rot:13deg;--sx:150vw;--sy:140vh;--sr:18deg;">1978</span>
+      <span class="intro-word w-huge c-ocre" style="left:46%;top:66%;--delay:0.30s;--rot:-14deg;--sx:-160vw;--sy:120vh;--sr:-18deg;">1996</span>
+      <span class="intro-word w-big c-papel" style="left:50%;top:48%;--delay:0.38s;--rot:5deg;--sx:60vw;--sy:80vh;--sr:8deg;">UNICA</span>
+      <span class="intro-word w-small c-papel-faint" style="left:30%;top:52%;--delay:0.42s;--rot:3deg;--sx:-120vw;--sy:150vh;--sr:12deg;--ent-op:0.45;">BIOPLANTAS</span>
+      <span class="intro-word w-big c-ocre" style="left:70%;top:34%;--delay:0.52s;--rot:-9deg;--sx:200vw;--sy:-140vh;--sr:-16deg;">EXCELENCIA</span>
+      <span class="intro-word w-motto c-papel" style="left:50%;top:88%;--delay:0.60s;--rot:0deg;--sx:0;--sy:0;--sr:0;animation:none;white-space:normal;text-align:center;max-width:60%;transform:translateX(-50%);filter:blur(0);opacity:1;">Sacrificio · estudio · responsabilidad</span>
+    </section>
+
     <main class="book state-closed-front" id="book" aria-label="Libro interactivo sobre la historia de la Universidad de Ciego de Ávila">
       <div class="book-shadow" aria-hidden="true"></div>
       <div class="book-spine" aria-hidden="true"></div>
@@ -236,6 +270,7 @@
     <button type="button" class="ctrl-btn" id="btnNext">Siguiente</button>
   </div>
 
+  <script src="assets/js/intro.js"></script>
   <script src="assets/js/book.js"></script>
   <script src="assets/js/map.js"></script>
   <script src="assets/js/quiz.js"></script>
