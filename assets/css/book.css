@@ -17,7 +17,6 @@
   transform-style: preserve-3d;
   transform-origin: center bottom;
   transition: transform var(--flip-duration) cubic-bezier(0.25, 1, 0.35, 1);
-  animation: bookDrop 0.9s cubic-bezier(0.5, 0, 0.85, 0.45) 1;
 }
 
 /* El libro cae sobre la superficie, impacta y se acomoda con un leve rebote */
@@ -73,7 +72,6 @@
   filter: blur(22px);
   pointer-events: none;
   z-index: 0;
-  animation: bookShadowDrop 0.9s ease-out 1;
 }
 
 /* La sombra solo aparece cuando el libro toca la superficie */
@@ -86,6 +84,14 @@
   100% {
     opacity: 1;
   }
+}
+
+/* La caída del libro solo se dispara desde la introducción */
+.book.is-dropping {
+  animation: bookDrop 0.9s cubic-bezier(0.5, 0, 0.85, 0.45) 1;
+}
+.book.is-dropping .book-shadow {
+  animation: bookShadowDrop 0.9s ease-out 1;
 }
 
 .book.state-closed-front .book-shadow {
