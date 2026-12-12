@@ -3,229 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Primero fue la tierra — Historia de la UNICA</title>
+  <title>Sacrificio, estudio y responsabilidad — Historia de la UNICA (1967–2026)</title>
+  <meta name="description" content="Revista-libro interactiva sobre la historia de la Universidad de Ciego de Ávila «Máximo Gómez Báez» (1967–2026)." />
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/book.css" />
   <link rel="stylesheet" href="assets/css/pages.css" />
 </head>
 <body>
   <div class="book-stage">
+    <!-- El contenido se genera desde data/ con assets/js/render.js -->
     <main class="book state-closed-front" id="book" aria-label="Libro interactivo sobre la historia de la Universidad de Ciego de Ávila">
       <div class="book-shadow" aria-hidden="true"></div>
       <div class="book-spine" aria-hidden="true"></div>
 
-      <!-- Cinta amarilla que lleva al índice -->
+      <!-- Cinta que lleva al índice -->
       <button type="button" class="index-ribbon" id="ribbonIndex" aria-label="Ir al índice" title="Ir al índice">ÍND</button>
 
-      <!-- Pestañas en el canto derecho -->
-      <nav class="edge-tabs" aria-label="Pestañas de secciones">
-        <button type="button" class="edge-tab" data-tab="instituto" data-goto-face="3">Instituto</button>
-        <button type="button" class="edge-tab" data-tab="universidad" data-goto-face="4">Universidad</button>
-        <button type="button" class="edge-tab" data-tab="preguntas" data-goto-face="6">Preguntas</button>
-      </nav>
+      <!-- Pestañas de partes (generadas por render.js) -->
+      <nav class="edge-tabs" id="edgeTabs" aria-label="Pestañas de partes"></nav>
 
-      <!-- HOJA 0: Portada y Portadilla -->
-      <section class="sheet" data-sheet="0">
-        <article class="face front cover-front" data-face="0">
-          <div class="cover-top">
-            <span class="cover-dates">1978 — 1996</span>
-            <h1 class="cover-title">Primero fue la tierra</h1>
-            <p class="cover-subtitle">Crónica gráfica y documental del Instituto Superior Agrícola de Ciego de Ávila a la Universidad “Máximo Gómez Báez”</p>
-          </div>
-          <svg class="cover-furrows" viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true">
-            <g stroke="#A77A2E" stroke-width="1" fill="none" opacity="0.55">
-              <line x1="0" y1="320" x2="286" y2="0" />
-              <line x1="78" y1="320" x2="291" y2="0" />
-              <line x1="150" y1="320" x2="295" y2="0" />
-              <line x1="225" y1="320" x2="298" y2="0" />
-              <line x1="300" y1="320" x2="300" y2="0" />
-              <line x1="375" y1="320" x2="302" y2="0" />
-              <line x1="450" y1="320" x2="306" y2="0" />
-              <line x1="525" y1="320" x2="310" y2="0" />
-              <line x1="600" y1="320" x2="314" y2="0" />
-            </g>
-          </svg>
-          <button type="button" class="corner-turn corner-next" data-action="next" aria-label="Abrir libro"></button>
-        </article>
-
-        <article class="face back" data-face="1">
-          <header class="running-head"><span>Primero fue la tierra</span><span>Nota de edición</span></header>
-          <div class="page-main">
-            <div class="chapter-head">
-              <span class="chapter-label">Portadilla</span>
-              <h2>Nota de edición</h2>
-            </div>
-            <p>Este cuaderno recorre dos momentos fundacionales de la educación superior en Ciego de Ávila: el inicio del Instituto Superior Agrícola en 1978 y su posterior consolidación como universidad.</p>
-            <figure class="archive-slot">
-              <div class="archive-frame">Fotografía por incorporar</div>
-              <p class="archive-caption"><span class="plate-number">Lámina 1</span><span>Lugar: Carretera de Morón, km 9½, Ciego de Ávila. Año: pendiente de archivo. Fuente: archivo institucional o prensa local.</span></p>
-            </figure>
-          </div>
-          <footer class="page-footer"><span>Página 1</span></footer>
-          <button type="button" class="corner-turn corner-prev" data-action="prev" aria-label="Volver a la portada"></button>
-        </article>
-      </section>
-
-      <!-- HOJA 1: Índice y Capítulo I (1978) -->
-      <section class="sheet" data-sheet="1">
-        <article class="face front" data-face="2">
-          <header class="running-head"><span>Primero fue la tierra</span><span>Índice</span></header>
-          <div class="page-main">
-            <h2>Índice</h2>
-            <ul class="toc-list">
-              <li><button type="button" class="toc-btn" data-goto-face="3"><span>Capítulo I. El Instituto (1978)</span><span>Pág. 3</span></button></li>
-              <li><button type="button" class="toc-btn" data-goto-face="4"><span>Capítulo II. La Universidad (1996)</span><span>Pág. 4</span></button></li>
-              <li><button type="button" class="toc-btn" data-goto-face="5"><span>Capítulo III. El territorio</span><span>Pág. 5</span></button></li>
-              <li><button type="button" class="toc-btn" data-goto-face="6"><span>Preguntas sobre esta historia</span><span>Pág. 6</span></button></li>
-              <li><button type="button" class="toc-btn" data-goto-face="7"><span>Cronología comparada</span><span>Pág. 7</span></button></li>
-              <li><button type="button" class="toc-btn" data-goto-face="8"><span>Epílogo y créditos</span><span>Pág. 8</span></button></li>
-            </ul>
-          </div>
-          <footer class="page-footer"><span>Página 2</span></footer>
-          <button type="button" class="corner-turn corner-next" data-action="next" aria-label="Pasar a la página siguiente"></button>
-        </article>
-
-        <article class="face back spread-left-1978" data-face="3">
-          <header class="running-head"><span>Primero fue la tierra</span><span>Capítulo I</span></header>
-          <div class="page-main">
-            <div class="chapter-head">
-              <span class="chapter-label">Capítulo I</span>
-              <span class="date-stamp date-stamp-isaca">18 de septiembre de 1978</span>
-              <h2>El Instituto Superior Agrícola</h2>
-            </div>
-            <p>El 18 de septiembre de 1978 inició sus funciones el Instituto Superior Agrícola de Ciego de Ávila (ISACA), creado para formar especialistas vinculados a la producción agropecuaria de la provincia.</p>
-            <figure class="archive-slot">
-              <div class="archive-frame">Fotografía histórica del ISACA</div>
-              <p class="archive-caption"><span class="plate-number">Lámina 2</span><span>Lugar: Ciego de Ávila. Año: 1978. Fuente: archivo fotográfico del ISACA / prensa avileña.</span></p>
-            </figure>
-          </div>
-          <footer class="page-footer"><span>Página 3</span></footer>
-          <button type="button" class="corner-turn corner-prev" data-action="prev" aria-label="Volver a la página anterior"></button>
-        </article>
-      </section>
-
-      <!-- HOJA 2: Capítulo II (27 de noviembre de 1996) y Capítulo III (Mapa) -->
-      <section class="sheet" data-sheet="2">
-        <article class="face front spread-right-1996" data-face="4">
-          <header class="running-head"><span>Primero fue la tierra</span><span>Capítulo II</span></header>
-          <div class="page-main">
-            <div class="chapter-head">
-              <span class="chapter-label">Capítulo II</span>
-              <span class="date-stamp date-stamp-unica">27 de noviembre de 1996</span>
-              <h2>La Universidad “Máximo Gómez Báez”</h2>
-            </div>
-            <p>El 27 de noviembre de 1996 la institución alcanzó su condición universitaria como Universidad de Ciego de Ávila “Máximo Gómez Báez” (UNICA), ampliando sus carreras y líneas científicas.</p>
-            <figure class="archive-slot">
-              <div class="archive-frame">Fotografía de la proclamación como UNICA</div>
-              <p class="archive-caption"><span class="plate-number">Lámina 3</span><span>Lugar: Sede central, Ciego de Ávila. Año: 1996. Fuente: archivo histórico de la UNICA.</span></p>
-            </figure>
-          </div>
-          <footer class="page-footer"><span>Página 4</span></footer>
-          <button type="button" class="corner-turn corner-next" data-action="next" aria-label="Pasar a la página siguiente"></button>
-        </article>
-
-        <article class="face back" data-face="5">
-          <header class="running-head"><span>Primero fue la tierra</span><span>Capítulo III</span></header>
-          <div class="page-main">
-            <h2>Ubicación y entorno</h2>
-            <p>Usa el ratón o el teclado (Tab y Enter) sobre cada punto del esquema para consultar su referencia.</p>
-            <figure class="map-layout">
-              <svg viewBox="0 0 260 190" class="campus-svg" role="group" aria-label="Esquema territorial de la UNICA">
-                <line x1="95" y1="20" x2="95" y2="170" stroke="#182019" stroke-width="4" />
-                <g class="map-node is-active" tabindex="0" role="button" aria-label="Sede central kilómetro 9 y medio" data-place="campus">
-                  <circle cx="95" cy="44" r="12" fill="#0F4A2F" stroke="#182019" stroke-width="2" />
-                  <text x="116" y="48" font-size="11" font-weight="bold" fill="#182019">Sede km 9½</text>
-                </g>
-                <g class="map-node" tabindex="0" role="button" aria-label="Carretera hacia Morón" data-place="moron">
-                  <circle cx="95" cy="96" r="11" fill="#E9B21E" stroke="#182019" stroke-width="2" />
-                  <text x="116" y="100" font-size="11" font-weight="bold" fill="#182019">Ruta a Morón</text>
-                </g>
-                <g class="map-node" tabindex="0" role="button" aria-label="Ciudad de Ciego de Ávila" data-place="ciudad">
-                  <circle cx="95" cy="148" r="11" fill="#8C2B1A" stroke="#182019" stroke-width="2" />
-                  <text x="116" y="152" font-size="11" font-weight="bold" fill="#182019">Ciego de Ávila</text>
-                </g>
-              </svg>
-              <div class="info-panel" id="mapInfo" aria-live="polite">
-                <strong>Sede central (Carretera de Morón, km 9½):</strong> Campus principal de la Universidad de Ciego de Ávila “Máximo Gómez Báez”.
-              </div>
-            </figure>
-          </div>
-          <footer class="page-footer"><span>Página 5</span></footer>
-          <button type="button" class="corner-turn corner-prev" data-action="prev" aria-label="Volver a la página anterior"></button>
-        </article>
-      </section>
-
-      <!-- HOJA 3: Cuestionario (una pregunta a la vez) y Cronología -->
-      <section class="sheet" data-sheet="3">
-        <article class="face front" data-face="6">
-          <header class="running-head"><span>Primero fue la tierra</span><span>Cuestionario</span></header>
-          <div class="page-main">
-            <h2>Preguntas</h2>
-            <div class="quiz-box" id="quizBox">
-              <p class="quiz-progress" id="quizProgress">Pregunta 1 de 4</p>
-              <p class="quiz-question" id="quizQuestion"></p>
-              <div class="quiz-options" id="quizOptions"></div>
-              <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
-              <div class="quiz-actions">
-                <span id="quizScoreText">Aciertos: 0</span>
-                <button type="button" class="btn-flat" id="btnNextQuestion" disabled>Siguiente pregunta</button>
-              </div>
-            </div>
-          </div>
-          <footer class="page-footer"><span>Página 6</span></footer>
-          <button type="button" class="corner-turn corner-next" data-action="next" aria-label="Pasar a la página siguiente"></button>
-        </article>
-
-        <article class="face back" data-face="7">
-          <header class="running-head"><span>Primero fue la tierra</span><span>Cronología</span></header>
-          <div class="page-main">
-            <h2>Dos etapas, una misma casa</h2>
-            <p>El paso del perfil agrícola inicial a una universidad con diversas facultades consolidó la formación profesional en el centro de Cuba.</p>
-            <div class="timeline">
-              <div class="timeline-item">
-                <span class="timeline-year">1978</span>
-                <p class="timeline-body">Fundación del Instituto Superior Agrícola de Ciego de Ávila (ISACA).</p>
-              </div>
-              <div class="timeline-item">
-                <span class="timeline-year">1996</span>
-                <p class="timeline-body"><strong>27 de noviembre de 1996:</strong> Constitución de la Universidad de Ciego de Ávila “Máximo Gómez Báez” (UNICA).</p>
-              </div>
-            </div>
-          </div>
-          <footer class="page-footer"><span>Página 7</span></footer>
-          <button type="button" class="corner-turn corner-prev" data-action="prev" aria-label="Volver a la página anterior"></button>
-        </article>
-      </section>
-
-      <!-- HOJA 4: Epílogo y Contraportada -->
-      <section class="sheet" data-sheet="4">
-        <article class="face front" data-face="8">
-          <header class="running-head"><span>Primero fue la tierra</span><span>Epílogo</span></header>
-          <div class="page-main">
-            <h2>Epílogo</h2>
-            <p>Desde 1978 hasta su consolidación universitaria en 1996, la institución ha acompañado el desarrollo educativo, agrícola y científico de Ciego de Ávila.</p>
-            <p>Su lema institucional resume ese compromiso cotidiano: “Sacrificio, estudio y responsabilidad”.</p>
-          </div>
-          <footer class="page-footer"><span>Página 8</span></footer>
-          <button type="button" class="corner-turn corner-next" data-action="next" aria-label="Cerrar el libro"></button>
-        </article>
-
-        <article class="face back cover-back" data-face="9">
-          <div class="page-main">
-            <h2>Créditos y edición</h2>
-            <div class="author-box">
-              <p><strong>Autoría y desarrollo:</strong> [Tu Nombre y Apellidos]</p>
-              <p>Prototipo editorial interactivo diseñado para divulgar la historia del ISACA y la UNICA en formato de libro web.</p>
-            </div>
-            <div class="disclaimer-box">
-              <strong>Nota aclaratoria:</strong> Esta página es un proyecto independiente de divulgación y diseño web; no constituye una publicación oficial de la Universidad de Ciego de Ávila “Máximo Gómez Báez”.
-            </div>
-          </div>
-          <div>
-            <button type="button" class="ctrl-btn ctrl-btn-primary" data-goto-face="0">Volver a la portada</button>
-          </div>
-        </article>
-      </section>
+      <noscript>
+        <p style="padding:24px;color:#E8EAE1;">Este libro necesita JavaScript para mostrar sus páginas. Actívalo para leer la historia de la UNICA.</p>
+      </noscript>
     </main>
   </div>
 
@@ -236,8 +35,16 @@
     <button type="button" class="ctrl-btn" id="btnNext">Siguiente</button>
   </div>
 
+  <script src="data/libro.js"></script>
+  <script src="data/entrada.js"></script>
+  <script src="data/parte-1.js"></script>
+  <script src="data/parte-2.js"></script>
+  <script src="data/parte-3.js"></script>
+  <script src="data/parte-4.js"></script>
+  <script src="data/parte-5.js"></script>
+  <script src="data/parte-6.js"></script>
+  <script src="data/cierre.js"></script>
+  <script src="assets/js/render.js"></script>
   <script src="assets/js/book.js"></script>
-  <script src="assets/js/map.js"></script>
-  <script src="assets/js/quiz.js"></script>
 </body>
 </html>
