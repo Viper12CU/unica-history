@@ -571,6 +571,33 @@ blockquote.pullquote footer {
 }
 
 @media (max-width: 768px) {
+  /* El cuerpo desborda con scroll; cornisa y folio quedan fijos */
+  .page-main {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(44, 74, 58, 0.4) transparent;
+  }
+
+  .page-main::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .page-main::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .page-main::-webkit-scrollbar-thumb {
+    background-color: rgba(44, 74, 58, 0.4);
+    border-radius: 0;
+  }
+
+  .page-main::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ocre);
+  }
+
   .archive-frame {
     min-height: 90px;
   }
