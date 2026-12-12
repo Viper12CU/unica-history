@@ -8,8 +8,27 @@
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/book.css" />
   <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/intro.css" />
+
+  <!-- Arma la intro antes del primer pintado para evitar destellos (solo desktop) -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var isReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var isMobile = window.innerWidth <= 768;
+      if (!isReduce && !isMobile) {
+        d.classList.add('intro-pending', 'intro-running');
+        window.__introActive = true;
+      } else {
+        window.__introActive = false;
+      }
+    })();
+  </script>
 </head>
 <body>
+  <!-- Velo de introducción (fondo negro inicial, luego catcher para saltar) -->
+  <div class="intro-veil" id="introVeil" role="button" tabindex="0" aria-label="Saltar introducción" aria-hidden="true"></div>
+
   <div class="book-stage">
     <!-- El contenido se genera desde data/ con assets/js/render.js -->
     <main class="book state-closed-front" id="book" aria-label="Libro interactivo sobre la historia de la Universidad de Ciego de Ávila">

@@ -96,6 +96,7 @@ class BookApp {
   }
 
   next() {
+    if (window.__introActive) return;
     if (this.isAnimating) return;
     if (this.isMobile && this.currentFace < this.totalFaces - 1) {
       this.lock();
@@ -110,6 +111,7 @@ class BookApp {
   }
 
   prev() {
+    if (window.__introActive) return;
     if (this.isAnimating) return;
     if (this.isMobile && this.currentFace > 0) {
       this.lock();
@@ -123,6 +125,7 @@ class BookApp {
   }
 
   goToFace(targetFace) {
+    if (window.__introActive) return;
     if (this.isAnimating) return;
     const clamped = Math.max(0, Math.min(this.totalFaces - 1, targetFace));
 
