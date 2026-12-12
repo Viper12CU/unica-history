@@ -43,7 +43,7 @@
   --font-body: "Alegreya", Georgia, "Times New Roman", serif;
 
   --book-w: min(92vw, 1280px);
-  --book-h: min(84dvh, 780px);
+  --book-h: min(calc(100dvh - 96px), 780px);
   --flip-duration: 0.56s;
   --hairline: rgba(30, 42, 35, 0.24);
 }
