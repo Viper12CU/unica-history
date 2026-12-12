@@ -1,0 +1,163 @@
+/* ===== Intro cinematográfico: palabras → caída del libro → dispersión ===== */
+
+.intro-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background-color: var(--mesa);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  display: grid;
+  place-items: center;
+}
+
+.intro-running .intro-veil {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.intro-skip {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 220;
+  background: rgba(232, 234, 225, 0.10);
+  color: var(--papel);
+  border: 1px solid rgba(232, 234, 225, 0.35);
+  padding: 6px 12px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.intro-skip:hover,
+.intro-skip:focus-visible {
+  background: var(--ocre);
+  color: var(--tinta);
+  border-color: var(--ocre);
+  outline: 2px solid var(--ocre);
+  outline-offset: 2px;
+}
+
+/* El libro pinta sobre la capa de palabras (cae "sobre" ellas) */
+.book { z-index: 1; }
+
+.intro-pending .book,
+.intro-pending .book-shadow {
+  opacity: 0;
+}
+
+.intro-running .controls {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Capa de palabras: lienzo centrado de proporción fija, escala con el viewport */
+.intro-words {
+  container-type: size;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(96vw, 1600px, calc(92dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.intro-word {
+  position: absolute;
+  margin: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  visibility: hidden;
+  filter: blur(8px);
+  transform-origin: 50% 50%;
+  translate: -50% -50%;
+  transform: translateY(28px) scale(0.8) rotate(var(--rot, 0deg));
+  animation-play-state: paused;
+  animation: wordEnter 0.95s cubic-bezier(0.22, 0, 0.26, 1) both;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity, filter;
+}
+
+.intro-words.is-ready .intro-word {
+  visibility: visible;
+  animation-play-state: running;
+}
+
+.intro-word.c-papel { color: var(--papel); }
+.intro-word.c-papel-faint { color: rgba(232, 234, 225, 0.5); }
+.intro-word.c-ocre { color: var(--ocre); }
+
+.intro-word.w-huge  { font-size: clamp(1.6rem, 7.5cqw, 8rem);  font-weight: 800; letter-spacing: 0.02em; }
+.intro-word.w-big   { font-size: 4.2cqw;                        font-weight: 800; letter-spacing: 0.03em; }
+.intro-word.w-med   { font-size: 3.2cqw;                        font-weight: 800; letter-spacing: 0.04em; }
+.intro-word.w-small { font-size: 1.9cqw;                        font-weight: 800; letter-spacing: 0.05em; }
+.intro-word.w-motto {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 2.6cqw;
+  letter-spacing: 0.09em;
+}
+
+@keyframes wordEnter {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(34px) scale(0.72) rotate(var(--rot, 0deg));
+  }
+  55% {
+    opacity: 0.82;
+    filter: blur(0);
+    transform: translateY(0) scale(1.05) rotate(var(--rot, 0deg));
+  }
+  to {
+    opacity: var(--ent-op, 1);
+    filter: blur(0);
+    transform: translateY(0) scale(1) rotate(var(--rot, 0deg));
+  }
+}
+
+.intro-words.is-scattering .intro-word {
+  animation: wordScatter 0.75s cubic-bezier(0.28, 0.06, 0.34, 1) both;
+}
+
+@keyframes wordScatter {
+  from {
+    opacity: var(--ent-op, 1);
+    filter: blur(0);
+    transform: translate(0, 0) rotate(var(--rot, 0deg));
+  }
+  to {
+    opacity: 0;
+    filter: blur(16px);
+    transform: translate(var(--sx, 0), var(--sy, 0))
+      rotate(calc(var(--rot, 0deg) + var(--sr, 0deg))) scale(1.5);
+  }
+}
+
+@media (max-width: 768px) {
+  .intro-skip,
+  .intro-veil,
+  .intro-words { display: none !important; }
+  .book,
+  .book-shadow { animation: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-veil,
+  .intro-skip,
+  .intro-words { display: none !important; }
+  .intro-word,
+  .intro-words.is-scattering .intro-word { animation: none !important; }
+  .book,
+  .book-shadow { animation: none !important; }
+}
