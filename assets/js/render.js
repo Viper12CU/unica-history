@@ -39,6 +39,7 @@
     var ficha = (LIBRO.laminas || {})[numero] || { marco: 'Fotografía por incorporar', lugar: '—', anio: '—', fuente: 'archivo', credito: 'Archivo de la UNICA' };
     var clase = 'archive-slot' + (tamano === 'media' ? ' archive-slot--half' : tamano === 'tira' ? ' archive-slot--strip' : '');
     var fig = el('figure', clase);
+    fig.dataset.lamina = String(numero);
     fig.appendChild(el('div', 'archive-frame', ficha.marco));
     var cap = el('p', 'archive-caption');
     cap.appendChild(el('span', 'plate-number', 'Lámina ' + numero));
