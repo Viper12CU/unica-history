@@ -31,6 +31,7 @@
     if (NS.map) NS.map.bind();
     if (NS.activities) NS.activities.bind();
     if (NS.progress) NS.progress.init();
+    if (NS.pagejump) NS.pagejump.bind();
     NS.annotations.annotateVisible();
 
     window.addEventListener('book:navigate', function (ev) {

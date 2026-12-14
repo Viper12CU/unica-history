@@ -20,9 +20,9 @@ Revista-libro interactiva sobre la historia de la Universidad de Ciego de Ávila
 Encima del libro, sin modificar su diseño ni su contenido, hay una capa de exploración (si no carga, el libro funciona igual):
 
 - `data/interactive/`: `config.js`, `fuentes.js` (citas F# de la base de conocimientos local, que no se publica), `entidades.js` (fichas verificadas del propio libro; lo dudoso se marca «en discusión»), `relaciones.js`, `lugares.js` (posiciones esquemáticas, no geográficas) y `actividades.js`.
-- `assets/js/interactive/`: `core/` (registro, almacenamiento local, navegación contextual vía `BookApp.goToFace`, overlay `<dialog>`, marcado inline sin efecto de layout) y `modules/` (fichas, archivo de láminas, cronología, mapa esquemático, red de conexiones, actividades, progreso).
+- `assets/js/interactive/`: `core/` (registro, almacenamiento local, navegación contextual vía `BookApp.goToFace`, overlay `<dialog>`, marcado inline sin efecto de layout) y `modules/` (fichas, archivo de láminas, cronología, mapa esquemático, red de conexiones, actividades, progreso, salto a página).
 - `assets/css/interactive.css`: estilos exclusivos de la capa, con la paleta y fuentes locales. Sin bordes redondeados, coherente con el diseño existente.
-- **Enlaces profundos:** `#p<N>` abre el libro en la página N; `#ix=<id>` abre la ficha de la entidad (p. ej. `#ix=inst%3Aisaca`). Botón **EXPLORAR**: entidades de la página actual, favoritos, última página y accesos a cronología, archivo, conexiones, mapa y actividades.
+- **Enlaces profundos:** `#p<N>` abre el libro en la página N; `#ix=<id>` abre la ficha de la entidad (p. ej. `#ix=inst%3Aisaca`). Botón **EXPLORAR**: entidades de la página actual, favoritos, última página, accesos a cronología, archivo, conexiones, mapa y actividades, y salto directo a una página (1–58) con vista previa y resumen automático.
 
 ## Editar contenido
 

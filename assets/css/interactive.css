@@ -282,6 +282,28 @@
 
 /* ===== Etapas 2-4: exploradores ===== */
 .ix-explore-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ix-pagejump { display: flex; gap: 6px; align-items: center; margin-top: 2px; }
+.ix-pagejump-label { font-family: var(--font-display); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; color: var(--verde); }
+.ix-pagejump-input {
+  flex: 1 1 auto; min-width: 0;
+  font-family: var(--font-body); font-size: 0.95rem; color: var(--tinta);
+  background: var(--papel); border: 1px solid var(--hairline); padding: 6px 8px;
+}
+.ix-pagejump-input:focus-visible { outline: 2px solid var(--ocre); outline-offset: 1px; }
+.ix-pagejump-preview { margin-top: 8px; }
+.ix-pagejump-card {
+  border: 1px solid var(--hairline);
+  background-color: rgba(44, 74, 58, 0.035);
+  padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.ix-pagejump-meta { margin: 0; font-family: var(--font-display); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; color: var(--tierra); }
+.ix-pagejump-title { margin: 0; font-size: 0.95rem; font-weight: 700; line-height: 1.25; }
+.ix-pagejump-text { margin: 0; font-size: 0.84rem; line-height: 1.35; color: #3a443c; }
+.ix-pagejump-card .ix-chip { align-self: flex-start; margin-top: 4px; }
+.ix-pagejump-hint, .ix-pagejump-error { margin: 0; font-size: 0.84rem; line-height: 1.35; }
+.ix-pagejump-hint { font-style: italic; color: var(--gris); }
+.ix-pagejump-error { color: var(--tierra); font-weight: 700; }
 .ix-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .ix-filters label { font-family: var(--font-display); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; color: var(--verde); display: flex; gap: 6px; align-items: center; }
 .ix-filters select {

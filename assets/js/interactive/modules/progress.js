@@ -44,6 +44,13 @@
       : '';
   }
 
+  function closePanel(restoreFocus) {
+    if (!panel) return;
+    panel.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && btn) btn.focus();
+  }
+
   function ensureUI() {
     if (btn) return;
     btn = document.createElement('button');
@@ -71,6 +78,13 @@
       '<button type="button" class="ix-chip" data-ix-module="map">Mapa</button>' +
       '<button type="button" class="ix-chip" data-ix-module="activities">Actividades</button>' +
       '</div>' +
+      '<p class="ix-context-section">IR A UNA PÁGINA</p>' +
+      '<div class="ix-pagejump">' +
+      '<label class="ix-pagejump-label" for="ixPageInput">Página</label>' +
+      '<input id="ixPageInput" class="ix-pagejump-input" type="number" inputmode="numeric" min="1" max="58" step="1" placeholder="1–58" autocomplete="off" data-ix-pageinput />' +
+      '<button type="button" class="ix-chip" data-ix-pagego-main>Ir</button>' +
+      '</div>' +
+      '<div class="ix-pagejump-preview" id="ixPagePreview" data-ix-pagepreview aria-live="polite"><p class="ix-pagejump-hint">Escribe un número entre 1 y 58.</p></div>' +
       '<div data-ix-favs></div>';
     document.body.appendChild(panel);
     listEl = panel.querySelector('[data-ix-list]');
@@ -81,26 +95,22 @@
       var willOpen = panel.hidden;
       panel.hidden = !willOpen;
       btn.setAttribute('aria-expanded', String(willOpen));
-      if (willOpen) refresh();
+      if (willOpen) {
+        refresh();
+        try { window.dispatchEvent(new CustomEvent('ix:panel-open')); } catch (e) {}
+      }
     });
     panel.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        panel.hidden = true;
-        btn.setAttribute('aria-expanded', 'false');
-        btn.focus();
-      }
+      if (e.key === 'Escape') closePanel(true);
     });
     panel.addEventListener('click', function (e) {
       if (e.target.closest && e.target.closest('[data-ix-panel-close]')) {
-        panel.hidden = true;
-        btn.setAttribute('aria-expanded', 'false');
-        btn.focus();
+        closePanel(true);
         return;
       }
       var cont = e.target.closest && e.target.closest('[data-ix-continue]');
       if (cont) {
-        panel.hidden = true;
-        btn.setAttribute('aria-expanded', 'false');
+        closePanel(false);
         NS.nav.goToFace(parseInt(cont.dataset.ixContinue, 10));
       }
     });
@@ -108,6 +118,7 @@
 
   NS.progress = {
     init: function () { ensureUI(); refresh(); },
-    refresh: refresh
+    refresh: refresh,
+    close: function () { closePanel(false); }
   };
 })();
