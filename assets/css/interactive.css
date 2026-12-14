@@ -53,6 +53,7 @@
   width: min(92vw, 340px);
   max-height: min(70dvh, 520px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 56;
   background-color: var(--papel);
   color: var(--tinta);
@@ -145,6 +146,8 @@
 
 /* Diálogo de ficha / experiencia (top-layer: sale del 3D del libro) */
 .ix-dialog {
+  /* El diálogo nunca desborda: quien tiene scroll es .ix-ficha-body (sin barra propia duplicada) */
+  overflow: hidden;
   border: 1px solid var(--hairline);
   background-color: var(--papel);
   color: var(--tinta);
@@ -187,7 +190,7 @@
 }
 .ix-close:hover,
 .ix-close:focus-visible { background-color: var(--ocre); color: var(--tinta); outline: 2px solid var(--ocre); outline-offset: 2px; }
-.ix-ficha-body { padding: 14px 20px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.ix-ficha-body { padding: 14px 20px 20px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; }
 .ix-ficha-body p { margin: 0; }
 .ix-deck { color: var(--verde); font-size: 1.02rem; line-height: 1.42; }
 .ix-meta { font-size: 0.88rem; color: var(--gris); font-style: italic; }
