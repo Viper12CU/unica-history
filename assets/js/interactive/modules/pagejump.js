@@ -157,7 +157,14 @@
     else {
       var panel = document.querySelector('.ix-context-panel');
       var btn = document.querySelector('.ix-context-btn');
-      if (panel) panel.hidden = true;
+      var scrim = document.querySelector('.ix-drawer-scrim');
+      if (panel) {
+        panel.classList.remove('is-open');
+        panel.setAttribute('aria-hidden', 'true');
+        if ('inert' in panel) panel.inert = true;
+        panel.setAttribute('inert', '');
+      }
+      if (scrim) scrim.classList.remove('is-open');
       if (btn) btn.setAttribute('aria-expanded', 'false');
     }
     if (NS.nav && NS.nav.goToFace) NS.nav.goToFace(page);

@@ -204,7 +204,7 @@ class BookApp {
     });
 
     window.addEventListener('keydown', (e) => {
-      if (this.isDialogOpen()) return;
+      if (this.isDialogOpen() || document.querySelector('.ix-context-panel.is-open')) return;
       if (e.target.closest('input, textarea, select')) return;
       if (e.key === 'ArrowRight') this.next();
       if (e.key === 'ArrowLeft') this.prev();

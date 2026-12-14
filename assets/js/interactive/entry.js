@@ -89,8 +89,9 @@
   }
 
   function panelOpen() {
+    if (NS.progress && typeof NS.progress.isOpen === 'function') return NS.progress.isOpen();
     var p = document.querySelector('.ix-context-panel');
-    return !!(p && !p.hidden);
+    return !!(p && p.classList.contains('is-open'));
   }
 
   if (document.readyState === 'loading') {

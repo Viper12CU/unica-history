@@ -45,31 +45,60 @@
   outline-offset: 2px;
 }
 
-/* Panel de contexto de página */
+/* Drawer lateral derecho de contexto de página (EXPLORAR) */
+.ix-drawer-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  background-color: rgba(26, 33, 28, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.ix-drawer-scrim.is-open { opacity: 1; pointer-events: auto; }
 .ix-context-panel {
   position: fixed;
-  right: 14px;
-  bottom: 108px;
-  width: min(92vw, 340px);
-  max-height: min(70dvh, 520px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  z-index: 56;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(92vw, 380px);
+  height: 100dvh;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  visibility: hidden;
+  transform: translateX(100%);
+  transition: transform 0.28s ease, visibility 0s linear 0.28s;
+  z-index: 60;
   background-color: var(--papel);
   color: var(--tinta);
-  border: 1px solid var(--hairline);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
-  padding: 14px 16px 16px;
+  border: 0;
+  border-left: 1px solid var(--hairline);
+  box-shadow: -18px 0 50px rgba(0, 0, 0, 0.35);
+  padding: 0;
 }
-.ix-context-panel[hidden] { display: none; }
+.ix-context-panel.is-open {
+  visibility: visible;
+  transform: translateX(0);
+  transition: transform 0.28s ease;
+}
 .ix-context-head {
+  flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 10px;
+  background-color: var(--papel);
   border-bottom: 1px solid var(--hairline);
-  padding-bottom: 8px;
-  margin-bottom: 10px;
+  padding: 14px 16px 8px;
+}
+.ix-context-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 16px 18px;
 }
 .ix-context-title {
   font-family: var(--font-display);
@@ -271,13 +300,13 @@
 
 @media (max-width: 768px) {
   .ix-context-btn { bottom: 72px; right: 10px; }
-  .ix-context-panel { right: 10px; bottom: 118px; }
+  .ix-context-panel { width: min(94vw, 380px); padding-bottom: env(safe-area-inset-bottom, 0px); }
   .ix-dialog { width: calc(100vw - 16px); max-height: calc(100dvh - 24px); }
   .ix-ficha-title { font-size: 1.28rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ix-dialog, .ix-context-panel, .ix-context-btn { animation: none !important; transition: none !important; }
+  .ix-dialog, .ix-context-panel, .ix-drawer-scrim, .ix-context-btn { animation: none !important; transition: none !important; }
 }
 
 /* ===== Etapas 2-4: exploradores ===== */
