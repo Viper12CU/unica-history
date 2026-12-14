@@ -2,6 +2,16 @@
 
 Revista-libro interactiva sobre la historia de la Universidad de Ciego de Ávila «Máximo Gómez Báez». Estática, sin dependencias externas ni conexión a internet: HTML, CSS y JavaScript locales.
 
+## Cómo verlo
+
+Sirve la raíz con cualquier servidor estático y abre `index.html`:
+
+```bash
+python3 -m http.server 8000
+```
+
+Comprueba dos anchos: `> 768px` (doble página) y `<= 768px` (página única). La intro se puede saltar con Esc, Espacio o clic; respeta `prefers-reduced-motion` y admite `?intro=static` para desactivarla.
+
 ## Estructura
 
 - `index.html`: carcasa del libro (hojas, cinta, pestañas y controles). El contenido se genera al cargar.
@@ -9,9 +19,11 @@ Revista-libro interactiva sobre la historia de la Universidad de Ciego de Ávila
 - `data/entrada.js` · `data/parte-1.js` … `data/parte-6.js` · `data/cierre.js`: contenido por cara. Cada cara declara su índice `face` (0–59) y sus bloques (kicker, titular, entradilla, párrafos, citas, recuadros, datos, cifras, láminas).
 - `assets/js/render.js`: construye pliegos, caras, índice, pestañas, cornisas, folios y esquinas desde `data/`.
 - `assets/js/book.js`: navegación, bloqueo de animación (560 ms), `inert` en caras ocultas, teclado y gesto táctil.
-- `assets/css/tokens.css`: paleta de tintas planas y `@font-face` locales.
+- `assets/js/intro.js`: introducción cinematográfica (palabras, caída del libro, dispersión), con salto por teclado/clic y modo estático.
+- `assets/css/tokens.css`: paleta de tintas planas, `@font-face` locales y variables compartidas.
 - `assets/css/book.css`: geometría 3D del libro, cinta, pestañas, esquinas y adaptación móvil (`<= 768px`).
 - `assets/css/pages.css`: tipografía de página, componentes de artículo, láminas de archivo, línea del tiempo, índice y cierre.
+- `assets/css/intro.css`: velo, palabras y animaciones de entrada del libro.
 - `assets/fonts/`: fuentes locales empaquetadas para uso sin conexión.
 - `assets/img/archivo/`: carpeta para fotografías de archivo verificadas (los huecos de lámina se activan al colocar los archivos).
 
