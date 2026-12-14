@@ -440,15 +440,8 @@
     z-index: 5;
   }
 
-  @keyframes mobilePageTurnOut {
-    from { transform: rotateY(0deg); }
-    to { transform: rotateY(-90deg); }
-  }
-
   .face.mobile-turned.mobile-turning {
     z-index: 30;
-    opacity: 1;
-    animation: mobilePageTurnOut var(--flip-duration) cubic-bezier(0.645, 0.045, 0.355, 1) both;
   }
 
   .face.mobile-current {

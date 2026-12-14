@@ -86,17 +86,13 @@ class BookApp {
     this.syncVisibilityAndInert();
 
     if (this.isMobile) {
-      const turning = animate && this.flipDuration > 0 && turningRange;
       this.faces.forEach((face, idx) => {
-        face.classList.remove('mobile-turned', 'mobile-current', 'mobile-next', 'mobile-turning');
+        face.classList.remove('mobile-turned', 'mobile-current', 'mobile-next');
+        const inMotion = animate && turningRange && idx >= turningRange.min && idx <= turningRange.max;
+        face.classList.toggle('mobile-turning', inMotion);
         if (idx < this.currentFace) face.classList.add('mobile-turned');
         else if (idx === this.currentFace) face.classList.add('mobile-current');
         else if (idx === this.currentFace + 1) face.classList.add('mobile-next');
-        if (turning && idx >= turning.min && idx <= turning.max) {
-          face.classList.add('mobile-turning');
-          const card = face;
-          setTimeout(() => card.classList.remove('mobile-turning'), this.flipDuration + 100);
-        }
       });
       return;
     }
@@ -207,12 +203,6 @@ class BookApp {
         e.preventDefault();
         if (corner.dataset.action === 'next') this.next();
         if (corner.dataset.action === 'prev') this.prev();
-      }
-    });
-
-    this.book.addEventListener('animationend', (e) => {
-      if (e.animationName === 'mobilePageTurnOut') {
-        e.target.classList.remove('mobile-turning');
       }
     });
 
