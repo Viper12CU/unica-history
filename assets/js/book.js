@@ -16,6 +16,35 @@ class BookApp {
     this.syncVisibilityAndInert();
     this.render(false);
     this.bindEvents();
+    // Enganche aditivo para módulos interactivos (no altera la navegación).
+    window.bookApp = this;
+  }
+
+  // Estado legible para módulos complementarios. No modifica currentSheet/currentFace.
+  getState() {
+    let visibleFaces;
+    if (this.isMobile) {
+      visibleFaces = [this.currentFace];
+    } else if (this.currentSheet === 0) {
+      visibleFaces = [0];
+    } else if (this.currentSheet === this.totalSheets) {
+      visibleFaces = [this.totalFaces - 1];
+    } else {
+      visibleFaces = [this.currentSheet * 2 - 1, this.currentSheet * 2];
+    }
+    return {
+      sheet: this.currentSheet,
+      totalSheets: this.totalSheets,
+      face: this.isMobile ? this.currentFace : visibleFaces[0],
+      visibleFaces: visibleFaces,
+      totalFaces: this.totalFaces,
+      isMobile: this.isMobile,
+      isAnimating: this.isAnimating
+    };
+  }
+
+  isDialogOpen() {
+    return !!document.querySelector('dialog[open]');
   }
 
   syncVisibilityAndInert() {
@@ -85,6 +114,12 @@ class BookApp {
         sheet.style.zIndex = flipped ? idx + 1 : this.totalSheets - idx;
       }
     });
+    // Aviso aditivo: estado de lectura tras cada render (init, next/prev,
+    // goToFace, resize). Los módulos interactivos escuchan sin reimplementar
+    // la lógica de navegación.
+    try {
+      window.dispatchEvent(new CustomEvent('book:navigate', { detail: this.getState() }));
+    } catch (e) { /* sin soporte: el libro no depende de este aviso */ }
   }
 
   lock(ms = this.flipDuration) {
@@ -169,6 +204,7 @@ class BookApp {
     });
 
     window.addEventListener('keydown', (e) => {
+      if (this.isDialogOpen() || document.querySelector('.ix-context-panel.is-open')) return;
       if (e.target.closest('input, textarea, select')) return;
       if (e.key === 'ArrowRight') this.next();
       if (e.key === 'ArrowLeft') this.prev();

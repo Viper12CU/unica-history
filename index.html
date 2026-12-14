@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="assets/css/book.css" />
   <link rel="stylesheet" href="assets/css/pages.css" />
   <link rel="stylesheet" href="assets/css/intro.css" />
+  <link rel="stylesheet" href="assets/css/interactive.css" />
 
   <!-- Arma la intro antes del primer pintado para evitar destellos (solo desktop) -->
   <script>
@@ -80,5 +81,26 @@
   <script src="assets/js/render.js"></script>
   <script src="assets/js/intro.js"></script>
   <script src="assets/js/book.js"></script>
+  <!-- Capa interactiva aditiva (offline, sin dependencias): si no carga, el libro funciona igual. -->
+  <script src="data/interactive/config.js"></script>
+  <script src="data/interactive/fuentes.js"></script>
+  <script src="data/interactive/entidades.js"></script>
+  <script src="data/interactive/relaciones.js"></script>
+  <script src="data/interactive/lugares.js"></script>
+  <script src="data/interactive/actividades.js"></script>
+  <script src="assets/js/interactive/core/registry.js"></script>
+  <script src="assets/js/interactive/core/store.js"></script>
+  <script src="assets/js/interactive/core/navigation.js"></script>
+  <script src="assets/js/interactive/core/overlay.js"></script>
+  <script src="assets/js/interactive/core/annotations.js"></script>
+  <script src="assets/js/interactive/modules/fichas.js"></script>
+  <script src="assets/js/interactive/modules/archive.js"></script>
+  <script src="assets/js/interactive/modules/timeline.js"></script>
+  <script src="assets/js/interactive/modules/connections.js"></script>
+  <script src="assets/js/interactive/modules/map.js"></script>
+  <script src="assets/js/interactive/modules/activities.js"></script>
+  <script src="assets/js/interactive/modules/progress.js"></script>
+  <script src="assets/js/interactive/modules/pagejump.js"></script>
+  <script src="assets/js/interactive/entry.js"></script>
 </body>
 </html>
