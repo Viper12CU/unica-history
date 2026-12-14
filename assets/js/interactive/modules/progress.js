@@ -109,7 +109,14 @@
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', 'ixDrawerPanel');
-    document.body.appendChild(btn);
+    var controls = document.querySelector('.controls');
+    if (controls) {
+      var indexBtn = controls.querySelector('#btnIndex');
+      if (indexBtn && indexBtn.nextSibling) controls.insertBefore(btn, indexBtn.nextSibling);
+      else controls.appendChild(btn);
+    } else {
+      document.body.appendChild(btn);
+    }
 
     scrim = document.createElement('div');
     scrim.className = 'ix-drawer-scrim';

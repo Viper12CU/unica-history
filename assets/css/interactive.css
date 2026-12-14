@@ -45,6 +45,28 @@
   outline-offset: 2px;
 }
 
+/* Integrado en la barra de navegación inferior (.controls) */
+.controls .ix-context-btn {
+  position: static;
+  z-index: auto;
+  background: transparent;
+  color: var(--verde);
+  border: 1px solid transparent;
+  box-shadow: inset 0 -2px 0 var(--ocre);
+  padding: 8px 14px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.controls .ix-context-btn:hover,
+.controls .ix-context-btn:focus-visible {
+  background-color: rgba(44, 74, 58, 0.07);
+  color: var(--verde);
+  outline: 2px solid var(--ocre);
+  outline-offset: 2px;
+}
+
 /* Drawer lateral derecho de contexto de página (EXPLORAR) */
 .ix-drawer-scrim {
   position: fixed;
@@ -300,6 +322,14 @@
 
 @media (max-width: 768px) {
   .ix-context-btn { bottom: 72px; right: 10px; }
+  .controls .ix-context-btn {
+    bottom: auto;
+    right: auto;
+    flex: 1;
+    text-align: center;
+    padding: 9px 8px;
+    font-size: 0.82rem;
+  }
   .ix-context-panel { width: min(94vw, 380px); padding-bottom: env(safe-area-inset-bottom, 0px); }
   .ix-dialog { width: calc(100vw - 16px); max-height: calc(100dvh - 24px); }
   .ix-ficha-title { font-size: 1.28rem; }
