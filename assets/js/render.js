@@ -40,7 +40,16 @@
     var clase = 'archive-slot' + (tamano === 'media' ? ' archive-slot--half' : tamano === 'tira' ? ' archive-slot--strip' : '');
     var fig = el('figure', clase);
     fig.dataset.lamina = String(numero);
-    fig.appendChild(el('div', 'archive-frame', ficha.marco));
+    var marco = el('div', 'archive-frame', ficha.marco);
+    fig.appendChild(marco);
+    var img = new Image();
+    img.onload = function () {
+      marco.textContent = '';
+      img.alt = ficha.marco || ('Lámina ' + numero);
+      marco.appendChild(img);
+    };
+    img.onerror = function () { /* sin archivo: queda el hueco con su pie */ };
+    img.src = 'assets/img/archivo/lamina-' + numero + '.jpg';
     var cap = el('p', 'archive-caption');
     cap.appendChild(el('span', 'plate-number', 'Lámina ' + numero));
     cap.appendChild(el('span', null,
