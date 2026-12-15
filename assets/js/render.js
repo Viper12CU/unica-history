@@ -43,9 +43,11 @@
     var marco = el('div', 'archive-frame', ficha.marco);
     fig.appendChild(marco);
     var img = new Image();
+    img.alt = ficha.marco || ('Lámina ' + numero);
+    img.loading = 'lazy';
+    img.decoding = 'async';
     img.onload = function () {
       marco.textContent = '';
-      img.alt = ficha.marco || ('Lámina ' + numero);
       marco.classList.add('is-zoomable');
       marco.setAttribute('role', 'button');
       marco.setAttribute('tabindex', '0');
