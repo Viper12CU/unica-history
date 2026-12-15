@@ -687,6 +687,7 @@ blockquote.pullquote footer {
 
   .page-footer,
   .face.back .page-footer {
+    justify-content: flex-end;
     padding-left: 0;
     padding-right: 0;
   }
