@@ -347,10 +347,13 @@ blockquote.pullquote footer {
 }
 
 .archive-slot--strip .archive-frame {
-  min-height: 64px;
+  flex: 0 0 auto;
+  height: 150px;
+  min-height: 150px;
 }
 
 .archive-frame {
+  position: relative;
   flex: 1;
   min-height: 120px;
   border: 1px solid var(--hairline);
@@ -364,6 +367,94 @@ blockquote.pullquote footer {
   color: var(--gris);
   text-align: center;
   padding: 12px;
+}
+
+.archive-frame:has(img) {
+  padding: 0;
+  overflow: hidden;
+}
+
+.archive-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Ampliación de lámina: clic para verla centrada a pantalla */
+.archive-frame.is-zoomable {
+  cursor: zoom-in;
+}
+
+.archive-frame.is-zoomable:focus-visible {
+  outline: 2px solid var(--ocre);
+  outline-offset: 2px;
+}
+
+.lamina-zoom-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(18, 22, 18, 0.74);
+}
+
+.lamina-zoom {
+  position: fixed;
+  z-index: 201;
+  margin: 0;
+  pointer-events: none;
+}
+
+.lamina-zoom img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: var(--papel, #f4f1e8);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.lamina-zoom-caption {
+  margin-top: 10px;
+  color: #e8eae1;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.lamina-zoom-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  pointer-events: auto;
+  padding: 8px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background-color: var(--verde, #2c4a3a);
+  color: #e8eae1;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.lamina-zoom.is-open .lamina-zoom-close {
+  opacity: 1;
+}
+
+.lamina-zoom-close:focus-visible {
+  outline: 2px solid var(--ocre);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamina-zoom-backdrop {
+    transition: opacity 120ms linear;
+  }
 }
 
 .archive-caption {
@@ -517,7 +608,8 @@ blockquote.pullquote footer {
   }
 
   .archive-slot--strip .archive-frame {
-    min-height: 42px;
+    height: 110px;
+    min-height: 110px;
   }
 
   .archive-caption {
@@ -582,6 +674,11 @@ blockquote.pullquote footer {
 
   .archive-frame {
     min-height: 90px;
+  }
+
+  .archive-slot--strip .archive-frame {
+    height: 110px;
+    min-height: 110px;
   }
 
   .archive-slot--half {
