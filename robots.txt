@@ -1,0 +1,10 @@
+# robots.txt — Historia de la UNICA (1967–2026)
+# Sitio de una sola página: se permite rastrear todo el contenido del libro.
+User-agent: *
+Allow: /
+
+# Materiales de trabajo del repositorio (no forman parte del libro publicado).
+Disallow: /.agents/
+Disallow: /unica-history/.agents/
+
+Sitemap: https://viper12cu.github.io/unica-history/sitemap.xml
