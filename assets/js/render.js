@@ -46,6 +46,10 @@
     img.onload = function () {
       marco.textContent = '';
       img.alt = ficha.marco || ('Lámina ' + numero);
+      marco.classList.add('is-zoomable');
+      marco.setAttribute('role', 'button');
+      marco.setAttribute('tabindex', '0');
+      marco.setAttribute('aria-label', 'Ampliar lámina ' + numero + ': ' + (ficha.marco || ''));
       marco.appendChild(img);
     };
     img.onerror = function () { /* sin archivo: queda el hueco con su pie */ };
