@@ -42,19 +42,28 @@
     fig.dataset.lamina = String(numero);
     var marco = el('div', 'archive-frame', ficha.marco);
     fig.appendChild(marco);
+    // La imagen va en el DOM desde el inicio: con loading="lazy" una imagen
+    // desconectada nunca llega al viewport y su carga jamás se dispara, así
+    // que el onload que la insertaba nunca corría y quedaba el hueco vacío.
+    // Oculta (visibility) hasta cargar para que no se vea el icono roto ni el
+    // alt duplicando el texto del hueco.
     var img = new Image();
     img.alt = ficha.marco || ('Lámina ' + numero);
     img.loading = 'lazy';
     img.decoding = 'async';
+    img.style.visibility = 'hidden';
     img.onload = function () {
-      marco.textContent = '';
+      Array.prototype.slice.call(marco.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) marco.removeChild(n);
+      });
+      img.style.visibility = '';
       marco.classList.add('is-zoomable');
       marco.setAttribute('role', 'button');
       marco.setAttribute('tabindex', '0');
       marco.setAttribute('aria-label', 'Ampliar lámina ' + numero + ': ' + (ficha.marco || ''));
-      marco.appendChild(img);
     };
-    img.onerror = function () { /* sin archivo: queda el hueco con su pie */ };
+    img.onerror = function () { img.remove(); /* sin archivo: queda el hueco con su pie */ };
+    marco.appendChild(img);
     img.src = 'assets/img/archivo/lamina-' + numero + '.jpg';
     var cap = el('p', 'archive-caption');
     cap.appendChild(el('span', 'plate-number', 'Lámina ' + numero));
