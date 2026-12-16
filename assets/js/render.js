@@ -236,34 +236,15 @@
     return main;
   }
 
-  function surcosSVG(className) {
-    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', className);
-    svg.setAttribute('viewBox', '0 0 600 320');
-    svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-    svg.setAttribute('aria-hidden', 'true');
-    // Sol naciente sobre surcos concéntricos: motivo gofrado en dos pasadas
-    // (sombra desplazada y línea de oro) para simular el relieve de la tapa.
-    var motif =
-      '<circle cx="300" cy="150" r="34" />' +
-      '<circle cx="300" cy="150" r="24" opacity="0.7" />' +
-      '<line x1="346" y1="150" x2="364" y2="150" />' +
-      '<line x1="340" y1="127" x2="355" y2="118" />' +
-      '<line x1="323" y1="110" x2="331" y2="95" />' +
-      '<line x1="300" y1="104" x2="300" y2="86" />' +
-      '<line x1="277" y1="110" x2="269" y2="95" />' +
-      '<line x1="260" y1="127" x2="245" y2="118" />' +
-      '<line x1="254" y1="150" x2="236" y2="150" />' +
-      '<line x1="40" y1="196" x2="560" y2="196" />' +
-      '<path d="M256 196 A44 44 0 0 0 344 196" />' +
-      '<path d="M222 196 A78 78 0 0 0 378 196" />' +
-      '<path d="M188 196 A112 112 0 0 0 412 196" />' +
-      '<path d="M154 196 A146 146 0 0 0 446 196" />' +
-      '<path d="M120 196 A180 180 0 0 0 480 196" />';
-    svg.innerHTML =
-      '<g transform="translate(0 1.6)" stroke="rgba(8, 16, 10, 0.5)" fill="none" stroke-width="1.2" opacity="0.55">' + motif + '</g>' +
-      '<g stroke="#C9A255" fill="none" stroke-width="1.2" opacity="0.8">' + motif + '</g>';
-    return svg;
+  function ornamentoPortada(className) {
+    // Ornamento tipográfico de dominio público (The Art & Practice of
+    // Typography, 1910), recolorado en oro para la tapa. Se guarda en local
+    // para que la edición siga funcionando sin conexión.
+    var img = el('img', className);
+    img.src = 'assets/img/ornamento-portada.svg';
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    return img;
   }
 
   function portadaHTML() {
@@ -290,7 +271,7 @@
 
     var frag = document.createDocumentFragment();
     frag.appendChild(top);
-    frag.appendChild(surcosSVG('cover-furrows'));
+    frag.appendChild(ornamentoPortada('cover-furrows'));
     return frag;
   }
 
@@ -315,7 +296,7 @@
     if (meta.institucion) identidad.appendChild(el('p', 'author-institution', meta.institucion));
     label.appendChild(identidad);
 
-    label.appendChild(surcosSVG('back-furrows'));
+    label.appendChild(ornamentoPortada('back-furrows'));
 
     // 3) Colofón a dos columnas: autoría / proyecto (enlaces externos a GitHub)
     var grid = el('div', 'back-grid');
