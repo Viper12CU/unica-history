@@ -42,19 +42,28 @@
     fig.dataset.lamina = String(numero);
     var marco = el('div', 'archive-frame', ficha.marco);
     fig.appendChild(marco);
+    // La imagen va en el DOM desde el inicio: con loading="lazy" una imagen
+    // desconectada nunca llega al viewport y su carga jamás se dispara, así
+    // que el onload que la insertaba nunca corría y quedaba el hueco vacío.
+    // Oculta (visibility) hasta cargar para que no se vea el icono roto ni el
+    // alt duplicando el texto del hueco.
     var img = new Image();
     img.alt = ficha.marco || ('Lámina ' + numero);
     img.loading = 'lazy';
     img.decoding = 'async';
+    img.style.visibility = 'hidden';
     img.onload = function () {
-      marco.textContent = '';
+      Array.prototype.slice.call(marco.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) marco.removeChild(n);
+      });
+      img.style.visibility = '';
       marco.classList.add('is-zoomable');
       marco.setAttribute('role', 'button');
       marco.setAttribute('tabindex', '0');
       marco.setAttribute('aria-label', 'Ampliar lámina ' + numero + ': ' + (ficha.marco || ''));
-      marco.appendChild(img);
     };
-    img.onerror = function () { /* sin archivo: queda el hueco con su pie */ };
+    img.onerror = function () { img.remove(); /* sin archivo: queda el hueco con su pie */ };
+    marco.appendChild(img);
     img.src = 'assets/img/archivo/lamina-' + numero + '.jpg';
     var cap = el('p', 'archive-caption');
     cap.appendChild(el('span', 'plate-number', 'Lámina ' + numero));
@@ -227,28 +236,68 @@
     return main;
   }
 
+  function surcosSVG(className) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', className);
+    svg.setAttribute('viewBox', '0 0 600 320');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    svg.setAttribute('aria-hidden', 'true');
+    // Sol naciente sobre surcos concéntricos: motivo gofrado en dos pasadas
+    // (sombra desplazada y línea de oro) para simular el relieve de la tapa.
+    var motif =
+      '<circle cx="300" cy="150" r="34" />' +
+      '<circle cx="300" cy="150" r="24" opacity="0.7" />' +
+      '<line x1="346" y1="150" x2="364" y2="150" />' +
+      '<line x1="340" y1="127" x2="355" y2="118" />' +
+      '<line x1="323" y1="110" x2="331" y2="95" />' +
+      '<line x1="300" y1="104" x2="300" y2="86" />' +
+      '<line x1="277" y1="110" x2="269" y2="95" />' +
+      '<line x1="260" y1="127" x2="245" y2="118" />' +
+      '<line x1="254" y1="150" x2="236" y2="150" />' +
+      '<line x1="40" y1="196" x2="560" y2="196" />' +
+      '<path d="M256 196 A44 44 0 0 0 344 196" />' +
+      '<path d="M222 196 A78 78 0 0 0 378 196" />' +
+      '<path d="M188 196 A112 112 0 0 0 412 196" />' +
+      '<path d="M154 196 A146 146 0 0 0 446 196" />' +
+      '<path d="M120 196 A180 180 0 0 0 480 196" />';
+    svg.innerHTML =
+      '<g transform="translate(0 1.6)" stroke="rgba(8, 16, 10, 0.5)" fill="none" stroke-width="1.2" opacity="0.55">' + motif + '</g>' +
+      '<g stroke="#C9A255" fill="none" stroke-width="1.2" opacity="0.8">' + motif + '</g>';
+    return svg;
+  }
+
   function portadaHTML() {
     var top = el('div', 'cover-top');
-    top.appendChild(el('span', 'cover-dates', meta.fechas));
-    top.appendChild(el('h1', 'cover-title', meta.titulo));
-    top.appendChild(el('p', 'cover-subtitle', meta.subtitulo + '. ' + (meta.edicion || '')));
-    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', 'cover-furrows');
-    svg.setAttribute('viewBox', '0 0 600 320');
-    svg.setAttribute('preserveAspectRatio', 'none');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = '<g stroke="#A77A2E" stroke-width="1" fill="none" opacity="0.55">' +
-      [0, 78, 150, 225, 300, 375, 450, 525, 600].map(function (x, i) {
-        return '<line x1="' + x + '" y1="320" x2="' + (286 + i * 3) + '" y2="0" />';
-      }).join('') + '</g>';
+
+    var dates = el('p', 'cover-dates');
+    var ornA = el('span', 'cover-date-orn', '◆');
+    ornA.setAttribute('aria-hidden', 'true');
+    var ornB = el('span', 'cover-date-orn', '◆');
+    ornB.setAttribute('aria-hidden', 'true');
+    dates.appendChild(ornA);
+    dates.appendChild(document.createTextNode(meta.fechas));
+    dates.appendChild(ornB);
+    top.appendChild(dates);
+
+    var titleBlock = el('div', 'cover-title-block');
+    titleBlock.appendChild(el('h1', 'cover-title', meta.titulo));
+    top.appendChild(titleBlock);
+
+    var subtitle = el('p', 'cover-subtitle');
+    subtitle.appendChild(document.createTextNode(meta.subtitulo + '. '));
+    subtitle.appendChild(el('span', 'cover-edition', meta.edicion || ''));
+    top.appendChild(subtitle);
+
     var frag = document.createDocumentFragment();
     frag.appendChild(top);
-    frag.appendChild(svg);
+    frag.appendChild(surcosSVG('cover-furrows'));
     return frag;
   }
 
   function creditosHTML() {
     var main = el('div', 'page-main back-main');
+    // Misma tela gofrada que la portada: el colofón se compone directamente sobre ella.
+    var label = el('div', 'back-label');
 
     // 1) Masthead: título de la página, fechas de la edición y sinopsis
     var head = el('header', 'back-masthead');
@@ -257,18 +306,16 @@
     headTop.appendChild(el('span', 'back-dates', meta.fechas || ''));
     head.appendChild(headTop);
     head.appendChild(el('p', 'deck cover-back-deck', 'Revista-libro interactiva sobre la historia de la UNICA (1967–2026). Sin dependencias: se lee completa sin conexión.'));
-    main.appendChild(head);
+    label.appendChild(head);
 
     // 2) Identidad: el autor como protagonista tipográfico de la contraportada
     var identidad = el('div', 'back-identity');
     identidad.appendChild(el('p', 'author-name', meta.autor || ''));
     if (meta.rol) identidad.appendChild(el('p', 'author-role', meta.rol));
     if (meta.institucion) identidad.appendChild(el('p', 'author-institution', meta.institucion));
-    main.appendChild(identidad);
+    label.appendChild(identidad);
 
-    var surcos = el('div', 'back-furrows');
-    surcos.setAttribute('aria-hidden', 'true');
-    main.appendChild(surcos);
+    label.appendChild(surcosSVG('back-furrows'));
 
     // 3) Colofón a dos columnas: autoría / proyecto (enlaces externos a GitHub)
     var grid = el('div', 'back-grid');
@@ -293,7 +340,7 @@
     if (meta.repositorio) etiquetas.appendChild(enlaceExterno(meta.repositorio, 'Repositorio del proyecto'));
     colProyecto.appendChild(etiquetas);
     grid.appendChild(colProyecto);
-    main.appendChild(grid);
+    label.appendChild(grid);
 
     // 4) Pie: nota aclaratoria como pie editorial y botón de retorno
     var foot = el('footer', 'back-foot');
@@ -307,7 +354,8 @@
     volver.dataset.gotoFace = '0';
     volverWrap.appendChild(volver);
     foot.appendChild(volverWrap);
-    main.appendChild(foot);
+    label.appendChild(foot);
+    main.appendChild(label);
     return main;
   }
 
