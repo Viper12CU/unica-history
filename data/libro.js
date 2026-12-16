@@ -12,7 +12,11 @@ window.LIBRO = {
     fechas: '1967 — 2026',
     lema: 'Sacrificio, estudio y responsabilidad',
     cornisa: 'Sacrificio, estudio y responsabilidad',
-    autor: '[Tu nombre y apellidos]',
+    autor: 'Fabian Lemus Mora',
+    rol: 'Estudiante de 4.º año de Ingeniería Informática',
+    institucion: 'Universidad de Ciego de Ávila “Máximo Gómez Báez”',
+    perfil: 'https://github.com/Viper12CU',
+    repositorio: 'https://github.com/Viper12CU/unica-history',
     aviso: 'Esta página es un proyecto independiente de divulgación y diseño web; no constituye una publicación oficial de la Universidad de Ciego de Ávila “Máximo Gómez Báez”.'
   },
 

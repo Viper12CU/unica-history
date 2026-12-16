@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- El libro es una única URL canónica; las páginas 0–59 se navegan con
+       JavaScript (#p<N>) y no son URLs indexables por separado.
+       Actualizar <lastmod> al cambiar el contenido de data/ o index.html. -->
+  <url>
+    <loc>https://viper12cu.github.io/unica-history/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

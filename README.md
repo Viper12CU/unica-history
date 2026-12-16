@@ -36,6 +36,13 @@ Encima del libro, sin modificar su diseño ni su contenido, hay una capa de expl
 - `assets/css/interactive.css`: estilos exclusivos de la capa, con la paleta y fuentes locales. Sin bordes redondeados, coherente con el diseño existente.
 - **Enlaces profundos:** `#p<N>` abre el libro en la página N; `#ix=<id>` abre la ficha de la entidad (p. ej. `#ix=inst%3Aisaca`). Botón **EXPLORAR** abre un drawer lateral derecho: entidades de la página actual, favoritos, última página, accesos a cronología, archivo, conexiones, mapa y actividades, y salto directo a una página (1–58) con vista previa y resumen automático.
 
+## SEO
+
+- URL canónica (GitHub Pages): `https://viper12cu.github.io/unica-history/` — declarada en `index.html` (canonical, Open Graph, Twitter y JSON-LD), `robots.txt` y `sitemap.xml`. Si el sitio se mueve a otro dominio, hay que actualizar los cuatro a la vez.
+- El libro es una sola URL indexable: las páginas 0–59 se navegan con JavaScript (`#p<N>`), así que el sitemap lista solo la raíz. Al cambiar contenido en `data/` o en `index.html`, actualiza `<lastmod>` en `sitemap.xml`.
+- Sin JavaScript, el `<noscript>` de `index.html` ofrece resumen, línea del tiempo e índice. Al cambiar el índice en `data/libro.js`, sincroniza esa lista.
+- Iconos y manifiesto: `assets/img/favicon.svg` / `icon-192.png` / `icon-512.png` / `apple-touch-icon.png` y `manifest.webmanifest`. Todo local y offline, sin CDNs ni analítica.
+
 ## Editar contenido
 
 Para corregir o ampliar un texto, edita el bloque correspondiente en el archivo de su parte (p. ej., `data/parte-2.js`). Para cambiar una ficha de foto, edita el registro en `data/libro.js`. Los índices de cara son explícitos: al insertar o quitar caras hay que renumerarlas de forma contigua (0–59) en los archivos afectados; el índice, las pestañas y los folios se recalculan solos.
