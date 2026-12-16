@@ -248,21 +248,66 @@
   }
 
   function creditosHTML() {
-    var main = el('div', 'page-main');
-    main.appendChild(el('h2', null, 'Créditos y edición'));
-    var autor = el('div', 'author-box');
-    autor.appendChild(html('p', null, '<strong>Autoría y desarrollo:</strong> ' + meta.autor));
-    autor.appendChild(el('p', null, 'Revista-libro interactiva sobre la historia de la UNICA (1967–2026), elaborada a partir de la base de conocimientos institucional, académica y de prensa.'));
-    main.appendChild(autor);
-    var aviso = el('div', 'disclaimer-box');
-    aviso.appendChild(html('p', null, '<strong>Nota aclaratoria:</strong> ' + meta.aviso));
-    main.appendChild(aviso);
-    var volverWrap = el('div');
+    var main = el('div', 'page-main back-main');
+
+    // 1) Masthead: título de la página, fechas de la edición y sinopsis
+    var head = el('header', 'back-masthead');
+    var headTop = el('div', 'back-masthead-top');
+    headTop.appendChild(el('h2', 'cover-back-title', 'Créditos y edición'));
+    headTop.appendChild(el('span', 'back-dates', meta.fechas || ''));
+    head.appendChild(headTop);
+    head.appendChild(el('p', 'deck cover-back-deck', 'Revista-libro interactiva sobre la historia de la UNICA (1967–2026). Sin dependencias: se lee completa sin conexión.'));
+    main.appendChild(head);
+
+    // 2) Identidad: el autor como protagonista tipográfico de la contraportada
+    var identidad = el('div', 'back-identity');
+    identidad.appendChild(el('p', 'author-name', meta.autor || ''));
+    if (meta.rol) identidad.appendChild(el('p', 'author-role', meta.rol));
+    if (meta.institucion) identidad.appendChild(el('p', 'author-institution', meta.institucion));
+    main.appendChild(identidad);
+
+    var surcos = el('div', 'back-furrows');
+    surcos.setAttribute('aria-hidden', 'true');
+    main.appendChild(surcos);
+
+    // 3) Colofón a dos columnas: autoría / proyecto (enlaces externos a GitHub)
+    var grid = el('div', 'back-grid');
+    var colAutor = el('section', 'back-col');
+    colAutor.appendChild(el('h3', 'back-section-title', 'Autoría y desarrollo'));
+    colAutor.appendChild(el('p', 'back-col-text', 'Diseño, maquetación y programación de esta edición digital.'));
+    grid.appendChild(colAutor);
+    var colProyecto = el('section', 'back-col');
+    colProyecto.appendChild(el('h3', 'back-section-title', 'El proyecto'));
+    var etiquetas = el('ul', 'back-list');
+    function enlaceExterno(href, titulo) {
+      var li = el('li', 'back-item');
+      var a = el('a', 'back-item-link', titulo);
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', titulo + ' (se abre en una pestaña nueva)');
+      li.appendChild(a);
+      return li;
+    }
+    if (meta.perfil) etiquetas.appendChild(enlaceExterno(meta.perfil, 'Perfil en GitHub'));
+    if (meta.repositorio) etiquetas.appendChild(enlaceExterno(meta.repositorio, 'Repositorio del proyecto'));
+    colProyecto.appendChild(etiquetas);
+    grid.appendChild(colProyecto);
+    main.appendChild(grid);
+
+    // 4) Pie: nota aclaratoria como pie editorial y botón de retorno
+    var foot = el('footer', 'back-foot');
+    var nota = el('section', 'back-note');
+    nota.appendChild(el('h3', 'back-section-title', 'Nota aclaratoria'));
+    nota.appendChild(el('p', null, meta.aviso || ''));
+    foot.appendChild(nota);
+    var volverWrap = el('div', 'back-return');
     var volver = el('button', 'ctrl-btn ctrl-btn-primary', 'Volver a la portada');
     volver.type = 'button';
     volver.dataset.gotoFace = '0';
     volverWrap.appendChild(volver);
-    main.appendChild(volverWrap);
+    foot.appendChild(volverWrap);
+    main.appendChild(foot);
     return main;
   }
 
