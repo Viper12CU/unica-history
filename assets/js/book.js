@@ -75,7 +75,7 @@ class BookApp {
     } else if (this.currentSheet === 0) {
       this.statusEl.textContent = 'Portada';
     } else if (this.currentSheet === this.totalSheets) {
-      this.statusEl.textContent = 'Contraportada';
+      this.statusEl.textContent = 'Créditos y edición';
     } else {
       this.statusEl.textContent = `Pliego ${this.currentSheet} de ${this.totalSheets - 1}`;
     }

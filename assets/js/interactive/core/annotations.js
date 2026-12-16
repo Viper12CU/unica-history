@@ -39,6 +39,8 @@
 
   function annotateFace(faceEl) {
     if (!faceEl || faceEl.hasAttribute('data-ix-done')) return;
+    // La contraportada (cara 59) es estática: sin palabras interactivas
+    if (faceEl.getAttribute('data-face') === '59') return;
     if (!(window.IX_CONFIG && window.IX_CONFIG.annotations !== false)) return;
     var main = faceEl.querySelector('.page-main');
     if (!main) return;
