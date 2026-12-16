@@ -144,14 +144,20 @@
   color: var(--oro-luz);
 }
 
-/* Motivo gofrado: ocupa el tercio inferior y no recibe eventos */
+/* Ornamento gofrado: ocupa el tercio inferior y no recibe eventos */
 .cover-furrows {
   flex: 0 0 38%;
   width: 100%;
   min-height: 120px;
   display: block;
+  object-fit: contain;
+  object-position: center bottom;
+  padding: 0 clamp(38px, 8vw, 76px) 28px;
+  box-sizing: border-box;
   border-top: none;
   pointer-events: none;
+  filter: drop-shadow(0 1.5px 0 rgba(8, 16, 10, 0.55));
+  opacity: 0.95;
 }
 
 /* ===== Contraportada: misma tela gofrada y tinta dorada que la portada ===== */
@@ -238,16 +244,20 @@
   color: rgba(232, 234, 225, 0.82);
 }
 
-/* Motivo gofrado: eco del sol y los surcos de la portada */
+/* Ornamento gofrado: eco del motivo de la portada */
 .cover-back .back-furrows {
   flex: none;
   width: 100%;
-  height: clamp(70px, 9vw, 92px);
+  height: clamp(104px, 11vw, 132px);
   min-height: 0;
   display: block;
+  object-fit: contain;
+  object-position: center;
   border: none;
   background: none;
   pointer-events: none;
+  filter: drop-shadow(0 1.5px 0 rgba(8, 16, 10, 0.55));
+  opacity: 0.95;
 }
 
 .cover-back .back-section-title {
@@ -322,7 +332,7 @@
 
   .cover-back .back-label {
     gap: 8px;
-    padding: 22px 26px 20px;
+    padding: 30px 30px 24px;
   }
 
   .cover-back .cover-back-title {
@@ -334,7 +344,7 @@
   }
 
   .cover-back .back-furrows {
-    height: 42px;
+    height: 80px;
   }
 
   .cover-back .back-grid {
@@ -359,6 +369,7 @@
   .cover-furrows {
     flex-basis: 32%;
     min-height: 96px;
+    padding: 0 38px 22px;
   }
 
   .cover-back {
@@ -373,7 +384,7 @@
   }
 
   .cover-back .back-furrows {
-    height: 58px;
+    height: 84px;
   }
 
   .cover-back .back-grid {
