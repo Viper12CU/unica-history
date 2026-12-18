@@ -4,10 +4,15 @@
   'use strict';
   var NS = (window.UNICA_IX = window.UNICA_IX || {});
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
+  var esc = NS.escapeHtml;
+
+  function fechaText(f) {
+    if (!f || f.anio == null) return '';
+    var meses = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun',
+      'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    if (f.precision === 'dia' && f.mes && f.dia) return f.dia + ' ' + meses[f.mes] + ' ' + f.anio;
+    if (f.precision === 'mes' && f.mes) return meses[f.mes] + ' ' + f.anio;
+    return String(f.anio);
   }
 
   function events() {
@@ -27,10 +32,10 @@
     if (!list.length) { wrap.innerHTML = '<p class="ix-meta">Sin hitos con estos filtros.</p>'; return; }
     wrap.innerHTML = list.map(function (e) {
       var f = e.fecha;
-      var when = f.precision === 'dia' ? (f.anio) : f.anio;
+      var when = fechaText(f);
       var aviso = e.nivelConfianza === 'en-discusion' ? ' <span class="ix-conf">EN DISCUSIÓN</span>' : '';
       return '<button type="button" class="ix-tl-item" data-ix-open="' + esc(e.id) + '">' +
-        '<span class="ix-tl-year">' + when + '</span>' +
+        '<span class="ix-tl-year">' + esc(when) + '</span>' +
         '<span class="ix-tl-body"><strong>' + esc(e.titulo) + '</strong>' + aviso +
         '<span class="ix-tl-text">' + esc(e.resumen) + '</span></span></button>';
     }).join('');
@@ -38,7 +43,7 @@
 
   function open() {
     var periodos = [
-      ['II', 'Parte II · ISACA'], ['III', 'Parte III · Universidad'],
+      ['I', 'Parte I · La tierra antes'], ['II', 'Parte II · ISACA'], ['III', 'Parte III · Universidad'],
       ['IV', 'Parte IV · Integración'], ['V', 'Parte V · Excelencia'], ['VI', 'Parte VI · Por dentro']
     ];
     var cats = [];
