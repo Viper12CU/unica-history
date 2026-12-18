@@ -1,6 +1,4 @@
-// Renderizador: construye las caras del libro desde data/ (LIBRO + CARAS).
-// Se ejecuta de inmediato (scripts al final del body) para que book.js
-// encuentre pliegos y caras al construirse en DOMContentLoaded.
+// Ejecución inmediata: book.js debe encontrar pliegos y caras en DOMContentLoaded.
 (function () {
   var LIBRO = window.LIBRO;
   var book = document.getElementById('book');
@@ -88,7 +86,7 @@
       }
       case 'cita': {
         var bq = el('blockquote', b.estilo === 'epigrafe' ? 'epigraph' : 'pullquote');
-        bq.appendChild(html(face.plantilla === 'apertura' ? 'p' : 'p', null, b.texto));
+        bq.appendChild(html('p', null, b.texto));
         if (b.atribucion) bq.appendChild(el('footer', null, b.atribucion));
         if (b.estilo !== 'epigrafe') bq.classList.add('pullquote');
         return bq;
@@ -277,10 +275,8 @@
 
   function creditosHTML() {
     var main = el('div', 'page-main back-main');
-    // Misma tela gofrada que la portada: el colofón se compone directamente sobre ella.
     var label = el('div', 'back-label');
 
-    // 1) Masthead: título de la página, fechas de la edición y sinopsis
     var head = el('header', 'back-masthead');
     var headTop = el('div', 'back-masthead-top');
     headTop.appendChild(el('h2', 'cover-back-title', 'Créditos y edición'));
@@ -289,7 +285,6 @@
     head.appendChild(el('p', 'deck cover-back-deck', 'Revista-libro interactiva sobre la historia de la UNICA (1967–2026). Sin dependencias: se lee completa sin conexión.'));
     label.appendChild(head);
 
-    // 2) Identidad: el autor como protagonista tipográfico de la contraportada
     var identidad = el('div', 'back-identity');
     identidad.appendChild(el('p', 'author-name', meta.autor || ''));
     if (meta.rol) identidad.appendChild(el('p', 'author-role', meta.rol));
@@ -298,7 +293,6 @@
 
     label.appendChild(ornamentoPortada('back-furrows'));
 
-    // 3) Colofón a dos columnas: autoría / proyecto (enlaces externos a GitHub)
     var grid = el('div', 'back-grid');
     var colAutor = el('section', 'back-col');
     colAutor.appendChild(el('h3', 'back-section-title', 'Autoría y desarrollo'));
@@ -323,7 +317,6 @@
     grid.appendChild(colProyecto);
     label.appendChild(grid);
 
-    // 4) Pie: nota aclaratoria como pie editorial y botón de retorno
     var foot = el('footer', 'back-foot');
     var nota = el('section', 'back-note');
     nota.appendChild(el('h3', 'back-section-title', 'Nota aclaratoria'));
@@ -364,18 +357,11 @@
     else if (face.plantilla === 'linea') main = lineaHTML(face);
     else if (face.plantilla === 'comparada') main = comparadaHTML(face);
     else if (face.plantilla === 'apertura') {
-      main = el('div', 'page-main');
+      main = bloquesHTML(face);
       var p = partes[face.parte];
       var head = el('div', 'chapter-head');
       head.appendChild(el('span', 'chapter-label', 'Parte ' + face.parte + (p ? ' · ' + p.rango : '')));
-      main.appendChild(head);
-      var parrafoVisto = false;
-      (face.bloques || []).forEach(function (b) {
-        var esPrimero = b.tipo === 'parrafo' && !parrafoVisto;
-        if (b.tipo === 'parrafo') parrafoVisto = true;
-        main.appendChild(bloqueHTML(b, face, esPrimero));
-      });
-      void parrafoVisto;
+      main.insertBefore(head, main.firstChild);
     } else {
       main = bloquesHTML(face);
     }
@@ -397,7 +383,6 @@
     book.appendChild(sheet);
   }
 
-  // Pestañas de partes.
   var tabs = document.getElementById('edgeTabs');
   if (tabs) {
     (LIBRO.partes || []).forEach(function (p) {
