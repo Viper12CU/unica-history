@@ -1,6 +1,4 @@
-/* ===== Intro cinematográfico: palabras → caída del libro → dispersión → libro interactivo.
-   Respeta prefers-reduced-motion y permite saltar (Esc / Espacio / clic en el velo).
-   Las palabras se colocan sin solapes y centradas antes de animar. ===== */
+/* Intro: palabras → caída del libro → dispersión. Saltable; respeta prefers-reduced-motion. */
 (function () {
   'use strict';
 
@@ -9,15 +7,35 @@
   var words = document.getElementById('introWords');
   var book = document.querySelector('.book');
 
+  var timer = null;
+  var resizeTimer = null;
+  var started = false;
+  var ended = false;
+  var staticMode = /[?&]intro=static/.test(window.location.search);
+
+  function setBackgroundInert(on) {
+    ['.book-stage', '.controls'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      if ('inert' in el) el.inert = on;
+      if (on) el.setAttribute('inert', '');
+      else el.removeAttribute('inert');
+    });
+  }
+
+  function onResize() {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layoutWords, 120);
+  }
+
   if (!window.__introActive) {
     endIntro();
     return;
   }
 
-  var timer = null;
-  var resizeTimer = null;
-  var started = false;
-  var staticMode = /[?&]intro=static/.test(window.location.search);
+  setBackgroundInert(true);
+  if (veil) veil.addEventListener('click', skipNow);
+  window.addEventListener('resize', onResize);
 
   function clearTimer() {
     if (timer) {
@@ -31,7 +49,6 @@
   }
 
   function keyHandler(e) {
-    if (staticMode) return;
     if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -43,15 +60,19 @@
       e.stopImmediatePropagation();
     }
   }
-  if (!staticMode) window.addEventListener('keydown', keyHandler, true);
+  window.addEventListener('keydown', keyHandler, true);
 
   function skipNow() {
     clearTimer();
-    endIntro(true);
+    endIntro();
   }
 
   function endIntro() {
+    if (ended) return;
+    ended = true;
     clearTimer();
+    setBackgroundInert(false);
+    window.removeEventListener('resize', onResize);
     root.classList.remove('intro-running', 'intro-pending');
     root.classList.add('intro-done');
     if (book) {
@@ -67,7 +88,7 @@
       veil.style.pointerEvents = 'none';
     }
     window.__introActive = false;
-    if (!staticMode) window.removeEventListener('keydown', keyHandler, true);
+    window.removeEventListener('keydown', keyHandler, true);
     if (veil) setTimeout(function () { veil.remove(); }, 300);
   }
 
@@ -219,31 +240,19 @@
       setStaticWords();
       return;
     }
-    // Revelar: el velo parte negro y se funde dejando ver la mesa y las palabras.
     if (veil) veil.style.opacity = '0';
-    // 1) Palabras entran con sus animation-delay (CSS).
-    // 2) El libro cae cuando las palabras están asentadas.
     timer = setTimeout(function () {
       root.classList.remove('intro-pending');
       if (book) book.classList.add('is-dropping');
 
-      // 3) Al impacto (~58 % de la caída, 0.52 s) las palabras se dispersan.
       timer = setTimeout(function () {
         if (words) words.classList.add('is-scattering');
 
-        // 4) Cierre: se ocultan palabras/velo y el libro queda usable.
         timer = setTimeout(function () {
           endIntro();
         }, 850);
       }, 520);
     }, 1800);
-
-    window.addEventListener('resize', function () {
-      if (resizeTimer) clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(layoutWords, 120);
-    });
-
-    if (veil) veil.addEventListener('click', skipNow);
   }
 
   function setStaticWords() {
@@ -256,17 +265,14 @@
       el.style.filter = 'blur(0)';
       el.style.transform = 'rotate(' + rot + 'deg)';
     });
-    if (veil) {
-      veil.style.opacity = '0';
-      veil.style.pointerEvents = 'none';
-    }
+    if (veil) veil.style.opacity = '0';
   }
 
   var items = [];
   if (words) items = Array.prototype.slice.call(words.querySelectorAll('.intro-word'));
 
   function begin() {
-    if (started) return;
+    if (started || ended) return;
     started = true;
     layoutWords();
     startTimeline();
