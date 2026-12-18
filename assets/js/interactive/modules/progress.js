@@ -5,11 +5,7 @@
   var NS = (window.UNICA_IX = window.UNICA_IX || {});
   var btn = null, panel = null, scrim = null, listEl = null, favEl = null, contEl = null;
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+  var esc = NS.escapeHtml;
   var TIPO = {
     acontecimiento: 'HECHO', persona: 'PERSONA', institucion: 'INSTITUCIÓN',
     lugar: 'LUGAR', lamina: 'LÁMINA', concepto: 'CONCEPTO',
@@ -39,7 +35,7 @@
         '<ul class="ix-context-list">' + favs.map(item).join('') + '</ul>'
       : '';
     var last = NS.store.state.lastFace;
-    contEl.innerHTML = (typeof last === 'number')
+    contEl.innerHTML = (typeof last === 'number' && last > 0)
       ? '<button type="button" class="ix-continue" data-ix-continue="' + last + '">Continuar donde lo dejaste · página ' + last + '</button>'
       : '';
   }
@@ -66,7 +62,7 @@
     if (!panel) return [];
     return Array.prototype.slice.call(
       panel.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
-    ).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+    ).filter(function (el) { return !el.disabled && (el.offsetParent !== null || el.getClientRects().length > 0); });
   }
 
   function openPanel() {
@@ -129,7 +125,6 @@
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-modal', 'true');
     panel.setAttribute('aria-labelledby', 'ixDrawerTitle');
-    panel.setAttribute('aria-label', 'Elementos históricos de esta página');
     panel.setAttribute('aria-hidden', 'true');
     setInert(panel, true);
     panel.innerHTML =
