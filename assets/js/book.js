@@ -16,11 +16,9 @@ class BookApp {
     this.syncVisibilityAndInert();
     this.render(false);
     this.bindEvents();
-    // Enganche aditivo para módulos interactivos (no altera la navegación).
     window.bookApp = this;
   }
 
-  // Estado legible para módulos complementarios. No modifica currentSheet/currentFace.
   getState() {
     let visibleFaces;
     if (this.isMobile) {
@@ -44,7 +42,7 @@ class BookApp {
   }
 
   isDialogOpen() {
-    return !!document.querySelector('dialog[open]');
+    return !!document.querySelector('dialog[open], .lamina-zoom');
   }
 
   syncVisibilityAndInert() {
@@ -84,6 +82,12 @@ class BookApp {
   render(animate = true, turningRange = null) {
     this.updateStatus();
     this.syncVisibilityAndInert();
+    // Los módulos interactivos escuchan este evento en vez de reimplementar la navegación.
+    // Se emite antes del retorno de móvil para que también allí se guarde la última
+    // página y se actualice #p<N> en la ruta.
+    try {
+      window.dispatchEvent(new CustomEvent('book:navigate', { detail: this.getState() }));
+    } catch (e) { /* sin soporte: el libro no depende de este aviso */ }
 
     if (this.isMobile) {
       this.faces.forEach((face, idx) => {
@@ -116,12 +120,6 @@ class BookApp {
         sheet.style.zIndex = flipped ? idx + 1 : this.totalSheets - idx;
       }
     });
-    // Aviso aditivo: estado de lectura tras cada render (init, next/prev,
-    // goToFace, resize). Los módulos interactivos escuchan sin reimplementar
-    // la lógica de navegación.
-    try {
-      window.dispatchEvent(new CustomEvent('book:navigate', { detail: this.getState() }));
-    } catch (e) { /* sin soporte: el libro no depende de este aviso */ }
   }
 
   lock(ms = this.flipDuration) {
