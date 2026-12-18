@@ -4,11 +4,7 @@
   'use strict';
   var NS = (window.UNICA_IX = window.UNICA_IX || {});
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+  var esc = NS.escapeHtml;
 
   function shuffle(a) {
     var arr = a.slice();
@@ -48,7 +44,7 @@
 
   function open() {
     var acts = window.IX_ACTIVIDADES || [];
-    var done = acts.filter(function (a) { return NS.store.state.activities[a.id]; }).length;
+    var done = acts.filter(function (a) { return NS.store.isActivityDone(a.id); }).length;
     NS.overlay.open(
       '<article class="ix-ficha"><header class="ix-ficha-head"><div>' +
       '<p class="ix-ficha-kicker">ACTIVIDADES</p><h2 class="ix-ficha-title">Comprueba lo leído</h2></div>' +
@@ -66,13 +62,11 @@
     fb.innerHTML = '<p class="' + (ok ? 'ix-act-ok' : 'ix-act-ko') + '">' +
       (ok ? '✓ Correcto. ' : '✗ No exactamente. ') + esc(act.explicacion || '') + '</p>';
     if (ok) {
-      NS.store.state.activities[act.id] = true;
-      if (typeof NS.store.save === 'function') NS.store.save();
-      else NS.store.setLastFace(NS.store.state.lastFace);
+      NS.store.markActivity(act.id);
       var doneEl = document.querySelector('[data-ix-act-done]');
       if (doneEl) {
         var acts = window.IX_ACTIVIDADES || [];
-        doneEl.textContent = String(acts.filter(function (a) { return NS.store.state.activities[a.id]; }).length);
+        doneEl.textContent = String(acts.filter(function (a) { return NS.store.isActivityDone(a.id); }).length);
       }
     }
   }

@@ -1,7 +1,6 @@
 /* ===== Capa interactiva aditiva. No altera book.css/pages.css/tokens.css.
    Usa solo la paleta y fuentes locales. Sin bordes redondeados (tokens: radius 0). ===== */
 
-/* Ancla histórica dentro del texto: a reposo, idéntica al cuerpo original. */
 .ix-anchor {
   color: inherit;
   background: none;
@@ -20,7 +19,6 @@
   color: var(--verde);
 }
 
-/* Botón flotante de contexto (aditivo, no toca .controls) */
 .ix-context-btn {
   position: fixed;
   right: 14px;
@@ -45,7 +43,6 @@
   outline-offset: 2px;
 }
 
-/* Integrado en la barra de navegación inferior (.controls) */
 .controls .ix-context-btn {
   position: static;
   z-index: auto;
@@ -67,7 +64,6 @@
   outline-offset: 2px;
 }
 
-/* Drawer lateral derecho de contexto de página (EXPLORAR) */
 .ix-drawer-scrim {
   position: fixed;
   inset: 0;
@@ -197,7 +193,6 @@
 
 /* Diálogo de ficha / experiencia (top-layer: sale del 3D del libro) */
 .ix-dialog {
-  /* El diálogo nunca desborda: quien tiene scroll es .ix-ficha-body (sin barra propia duplicada) */
   overflow: hidden;
   border: 1px solid var(--hairline);
   background-color: var(--papel);
@@ -296,8 +291,6 @@
 .ix-sources li:first-child { border-top: none; padding-top: 0; }
 .ix-src-id { font-family: var(--font-display); font-weight: 800; color: var(--tierra); margin-right: 6px; }
 .ix-src-url { color: var(--gris); font-size: 0.78rem; word-break: break-all; display: block; margin-top: 1px; }
-.ix-quote { border-left: 2px solid var(--ocre); padding-left: 12px; font-style: italic; margin: 0; }
-.ix-quote footer { font-style: normal; font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.05em; color: var(--gris); margin-top: 4px; }
 .ix-frame {
   border: 1px solid var(--hairline);
   background-color: rgba(44, 74, 58, 0.035);
@@ -312,13 +305,6 @@
   border: 1px solid var(--ocre); color: var(--tierra); padding: 3px 8px; white-space: nowrap;
 }
 .ix-conf.is-ok { border-color: var(--verde); color: var(--verde); }
-.ix-back {
-  align-self: flex-start;
-  background: none; border: none; color: var(--verde);
-  font-family: var(--font-display); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em;
-  padding: 4px 2px; cursor: pointer;
-}
-.ix-back:hover, .ix-back:focus-visible { color: var(--tierra); outline: 2px solid var(--ocre); }
 
 @media (max-width: 768px) {
   .ix-context-btn { bottom: 72px; right: 10px; }
@@ -339,7 +325,6 @@
   .ix-dialog, .ix-context-panel, .ix-drawer-scrim, .ix-context-btn { animation: none !important; transition: none !important; }
 }
 
-/* ===== Etapas 2-4: exploradores ===== */
 .ix-explore-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .ix-pagejump { display: flex; gap: 6px; align-items: center; margin-top: 2px; }
 .ix-pagejump-label { font-family: var(--font-display); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; color: var(--verde); }

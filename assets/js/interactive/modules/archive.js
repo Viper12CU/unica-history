@@ -4,11 +4,7 @@
   'use strict';
   var NS = (window.UNICA_IX = window.UNICA_IX || {});
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+  var esc = NS.escapeHtml;
 
   function detailHtml(n) {
     var ent = NS.registry.get('lamina:' + n);
@@ -50,7 +46,7 @@
       '<button type="button" class="ix-close" data-ix-close aria-label="Cerrar archivo">Cerrar ✕</button></header>' +
       '<div class="ix-ficha-body"><p class="ix-meta">31 láminas con lugar, año, fuente y crédito. Cuando se incorpore cada fotografía verificada a assets/img/archivo/, aparecerá aquí; mientras tanto se muestra el hueco con su pie.</p>' +
       '<div class="ix-chips">' + items.join('') + '</div>' +
-      '<div data-ix-archive-detail>' + detailHtml(1) + '</div>' +
+      '<div data-ix-archive-detail aria-live="polite"></div>' +
       '</div></article>'
     );
     showDetail(1);

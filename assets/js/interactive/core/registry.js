@@ -8,7 +8,10 @@
     return (s || '').toLowerCase();
   }
   function stripAccents(s) {
-    return (s || '').normalize ? s.normalize('NFD').replace(/[̀-ͯ]/g, '') : s;
+    return (s || '').normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s;
+  }
+  function isWordChar(ch) {
+    return !!ch && /[a-z0-9_]/i.test(ch);
   }
   function key(s) { return stripAccents(normalize(s)); }
 
@@ -73,6 +76,9 @@
     var out = [];
     aliases.forEach(function (a) {
       var idx = kt.indexOf(a.key);
+      while (idx >= 0 && (isWordChar(kt[idx - 1]) || isWordChar(kt[idx + a.key.length]))) {
+        idx = kt.indexOf(a.key, idx + 1);
+      }
       if (idx >= 0) {
         var s = idx, e = idx + a.key.length;
         while (s < e && text[s] === ' ') s++;

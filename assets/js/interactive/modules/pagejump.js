@@ -1,7 +1,4 @@
-/* Salto directo a una página desde el panel EXPLORAR.
-   Al escribir el número (1–58, folio visible) muestra una vista previa
-   con título y resumen derivados del contenido existente, sin inventar
-   datos. Aditivo: si no carga, el libro funciona igual. */
+/* Salto directo a una página (1–58) desde EXPLORAR, con vista previa derivada del contenido. */
 (function () {
   'use strict';
   var NS = (window.UNICA_IX = window.UNICA_IX || {});
@@ -9,11 +6,7 @@
   var index = null;
   var bound = false;
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+  var esc = NS.escapeHtml;
 
   function stripHtml(s) {
     return String(s == null ? '' : s)

@@ -4,11 +4,7 @@
   'use strict';
   var NS = (window.UNICA_IX = window.UNICA_IX || {});
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+  var esc = NS.escapeHtml;
 
   function open() {
     var lugares = window.IX_LUGARES || [];

@@ -75,8 +75,9 @@
     applyingHash = true;
     try {
       if (ixMatch) {
-        var id = decodeURIComponent(ixMatch[1]);
-        if (NS.registry.get(id)) { NS.openEntity(id); return; }
+        var id = null;
+        try { id = decodeURIComponent(ixMatch[1]); } catch (e) { id = null; }
+        if (id && NS.registry.get(id)) { NS.openEntity(id); return; }
       }
       if (pMatch) {
         var face = parseInt(pMatch[1], 10);

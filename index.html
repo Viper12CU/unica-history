@@ -108,8 +108,8 @@
   </script>
 </head>
 <body>
-  <!-- Velo de introducción (fondo negro inicial, luego catcher para saltar) -->
-  <div class="intro-veil" id="introVeil" role="button" tabindex="0" aria-label="Saltar introducción" aria-hidden="true"></div>
+  <!-- Velo de introducción: fondo negro inicial y zona de clic para saltar. -->
+  <div class="intro-veil" id="introVeil"></div>
 
   <div class="book-stage">
     <!-- Palabras introductorias (decorativas, detrás del libro) -->
@@ -202,7 +202,7 @@
   <div class="controls" role="navigation" aria-label="Controles del libro">
     <button type="button" class="ctrl-btn" id="btnPrev">Anterior</button>
     <button type="button" class="ctrl-btn ctrl-btn-primary" id="btnIndex">Índice</button>
-    <span class="progress-status" id="progressStatus">Portada</span>
+    <span class="progress-status" id="progressStatus" role="status" aria-live="polite">Portada</span>
     <button type="button" class="ctrl-btn" id="btnNext">Siguiente</button>
   </div>
 
@@ -226,6 +226,7 @@
   <script src="data/interactive/relaciones.js"></script>
   <script src="data/interactive/lugares.js"></script>
   <script src="data/interactive/actividades.js"></script>
+  <script src="assets/js/interactive/core/util.js"></script>
   <script src="assets/js/interactive/core/registry.js"></script>
   <script src="assets/js/interactive/core/store.js"></script>
   <script src="assets/js/interactive/core/navigation.js"></script>
