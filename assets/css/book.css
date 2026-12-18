@@ -19,7 +19,6 @@
   transition: transform var(--flip-duration) cubic-bezier(0.25, 1, 0.35, 1);
 }
 
-/* El libro cae sobre la superficie, impacta y se acomoda con un leve rebote */
 @keyframes bookDrop {
   0% {
     translate: 0 -42vh;
@@ -61,7 +60,6 @@
 .book.state-open         { transform: translateX(0%); }
 .book.state-closed-back  { transform: translateX(25%); }
 
-/* Sombra de contacto difusa */
 .book-shadow {
   position: absolute;
   top: 20px;
@@ -74,7 +72,6 @@
   z-index: 0;
 }
 
-/* La sombra solo aparece cuando el libro toca la superficie */
 @keyframes bookShadowDrop {
   0%,
   35% {
@@ -86,7 +83,6 @@
   }
 }
 
-/* La caída del libro solo se dispara desde la introducción */
 .book.is-dropping {
   animation: bookDrop 0.9s cubic-bezier(0.5, 0, 0.85, 0.45) 1;
 }
@@ -104,7 +100,6 @@
   left: 2%;
 }
 
-/* Lomo: filete central con penumbra */
 .book-spine {
   position: absolute;
   top: 0;
@@ -118,7 +113,6 @@
   pointer-events: none;
 }
 
-/* Cinta ocre callada que lleva al índice */
 .index-ribbon {
   position: absolute;
   top: -8px;
@@ -152,7 +146,6 @@
   display: none;
 }
 
-/* Pestañas de papel, sin tintas de color */
 .edge-tabs {
   position: absolute;
   top: 52px;
@@ -193,7 +186,6 @@
   outline-offset: 2px;
 }
 
-/* Hojas físicas */
 .sheet {
   position: absolute;
   top: 0;
@@ -234,7 +226,6 @@
   background-image: linear-gradient(to left, rgba(30, 42, 35, 0.07), rgba(30, 42, 35, 0) 9%);
 }
 
-/* Pliegue de esquina: aparece al interactuar */
 .corner-turn {
   position: absolute;
   bottom: 0;
@@ -265,7 +256,6 @@
   outline-offset: -3px;
 }
 
-/* Portada: tela verde de edición con filete de ocre */
 .cover-front {
   color: var(--papel);
   padding: 0;
@@ -317,7 +307,6 @@
   border-top: 1px solid rgba(167, 122, 46, 0.55);
 }
 
-/* Contraportada: misma tela verde de edición que la portada */
 .cover-back {
   background-color: var(--verde);
   color: var(--papel);
@@ -352,7 +341,6 @@
   outline-offset: 2px;
 }
 
-/* Regleta inferior de controles */
 .controls {
   position: fixed;
   bottom: 14px;
@@ -411,7 +399,6 @@
   white-space: nowrap;
 }
 
-/* Vista móvil hasta 768 px */
 @media (max-width: 768px) {
   .book-stage {
     padding: 0;

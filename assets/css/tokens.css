@@ -71,10 +71,7 @@ html, body {
   color: var(--tinta);
 }
 
-/* Barras de desplazamiento de toda la obra (páginas en móvil, diálogos y
-   paneles interactivos): filete verde sobre pista pálida, recto y sin
-   botones, como el resto del libro. Al pasar el ratón toma el ocre de la
-   cinta del índice; al arrastrar, la tierra. */
+/* Barras de desplazamiento rectas en toda la obra. */
 html {
   scrollbar-width: thin;
   scrollbar-color: var(--scroll-thumb) var(--scroll-pista);

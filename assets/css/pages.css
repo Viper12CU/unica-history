@@ -19,7 +19,6 @@ p, li {
   line-height: 1.52;
 }
 
-/* Aparato editorial: cornisas y folios */
 .running-head {
   display: flex;
   justify-content: space-between;
@@ -70,7 +69,6 @@ p, li {
   padding-left: 46px;
 }
 
-/* Apertura y piezas de artículo */
 .chapter-head {
   display: flex;
   flex-direction: column;
@@ -112,7 +110,6 @@ p, li {
   color: var(--verde);
 }
 
-/* Citas */
 blockquote.epigraph {
   margin: 0;
   border-left: 2px solid var(--verde);
@@ -148,7 +145,6 @@ blockquote.pullquote footer {
   margin-top: 6px;
 }
 
-/* Recuadros, datos y cifras */
 .sidebar {
   border-top: 1px solid var(--hairline);
   padding-top: 10px;
@@ -241,7 +237,6 @@ blockquote.pullquote footer {
   margin-top: 4px;
 }
 
-/* Banner de parte dentro de una cara de artículo */
 .part-banner {
   border-bottom: 1px solid var(--hairline);
   padding-bottom: 10px;
@@ -263,7 +258,6 @@ blockquote.pullquote footer {
   margin: 0;
 }
 
-/* Índice */
 .toc-list {
   list-style: none;
   display: grid;
@@ -315,7 +309,7 @@ blockquote.pullquote footer {
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.04em;
-  color: var(--ocre);
+  color: var(--tierra);
   min-width: 2.2ch;
 }
 
@@ -323,7 +317,6 @@ blockquote.pullquote footer {
   flex: 1;
 }
 
-/* Láminas de archivo: absorben el espacio de la página */
 .archive-slot {
   border: none;
   background: transparent;
@@ -383,7 +376,6 @@ blockquote.pullquote footer {
   display: block;
 }
 
-/* Ampliación de lámina: clic para verla centrada a pantalla */
 .archive-frame.is-zoomable {
   cursor: zoom-in;
 }
@@ -475,7 +467,6 @@ blockquote.pullquote footer {
   white-space: nowrap;
 }
 
-/* Cronología: los años son una secuencia real */
 .timeline {
   display: grid;
   gap: 8px;
@@ -504,7 +495,6 @@ blockquote.pullquote footer {
   line-height: 1.45;
 }
 
-/* Cronología comparada */
 .compare-row {
   display: grid;
   grid-template-columns: 68px 1fr;
@@ -535,7 +525,6 @@ blockquote.pullquote footer {
   margin-top: 2px !important;
 }
 
-/* Nota de fuentes */
 .note-list {
   list-style: none;
   margin: 0;
@@ -603,7 +592,6 @@ blockquote.pullquote footer {
   margin: 0;
 }
 
-/* Identidad: el autor como protagonista, con barra ocre en el margen */
 .back-identity {
   border-left: 6px solid var(--ocre);
   padding-left: 16px;
@@ -637,7 +625,6 @@ blockquote.pullquote footer {
   color: rgba(232, 234, 225, 0.85);
 }
 
-/* Campo de surcos: eco gráfico de la portada, solo decoración */
 .back-furrows {
   height: 84px;
   flex: none;
@@ -646,7 +633,6 @@ blockquote.pullquote footer {
   background: repeating-linear-gradient(105deg, rgba(167, 122, 46, 0.5) 0 1px, transparent 1px 13px);
 }
 
-/* Colofón a dos columnas: sin cajas, solo filetes y aire */
 .back-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -660,7 +646,6 @@ blockquote.pullquote footer {
   min-width: 0;
 }
 
-/* Rótulo de sección en serif italic con filete ocre: voz editorial, no de panel */
 .back-section-title {
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -688,7 +673,6 @@ blockquote.pullquote footer {
   color: rgba(232, 234, 225, 0.9);
 }
 
-/* Etiquetas del proyecto: lista textual con marca ocre, sin aspecto de botón */
 .back-list {
   list-style: none;
   margin: 0;
@@ -717,7 +701,6 @@ blockquote.pullquote footer {
   flex: none;
 }
 
-/* Enlaces a GitHub: papel sobre verde, subrayado ocre solo al pasar/foco */
 .back-item-link {
   color: var(--papel);
   text-decoration: none;
@@ -738,7 +721,6 @@ blockquote.pullquote footer {
   text-decoration-thickness: 2px;
 }
 
-/* Pie editorial: nota aclaratoria como pie de página, botón a la derecha */
 .back-foot {
   margin-top: auto;
   border-top: 1px solid rgba(167, 122, 46, 0.55);
@@ -766,7 +748,6 @@ blockquote.pullquote footer {
   justify-content: flex-end;
 }
 
-/* Ventanas de escritorio cortas: compactar para no recortar el pie */
 @media (max-height: 720px) and (min-width: 769px) {
   .face {
     padding: 14px 28px 10px;

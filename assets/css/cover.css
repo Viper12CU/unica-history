@@ -71,7 +71,6 @@
   border: 1px solid rgba(201, 162, 85, 0.4);
 }
 
-/* ===== Portada ===== */
 .cover-front {
   padding: 0;
 }
@@ -320,7 +319,6 @@
   outline-offset: 2px;
 }
 
-/* Escritorio bajo: compactar para que el pie de la contraportada quede visible */
 @media (max-height: 720px) and (min-width: 769px) {
   .cover-top {
     padding-top: 26px;
@@ -352,7 +350,6 @@
   }
 }
 
-/* Móvil: tablero a sangre; el colofón se desplaza dentro de page-main */
 @media (max-width: 768px) {
   .cover-front {
     padding: 12px 10px 80px;
